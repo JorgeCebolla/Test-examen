@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Estudio</title>
+<style>
+:root{
+  --bg:#f6f5f1;--card:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e3e1da;
+  --accent:#2f5bd3;--accent-ink:#ffffff;--ok:#1f7a4d;--ok-bg:#e5f4ec;--bad:#b3261e;--bad-bg:#fbe9e7;
+  --code-bg:#f0eee8;--chip:#efede7;
+  --intro:#0f766e;--git:#d9480f;--linux:#3d3d3d;--python:#a86b00;--docker:#1d63ed;--gha:#6e40c9;--sql:#336791;--ds:#c2255c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151513;--card:#1f1f1c;--ink:#ecebe6;--muted:#a19f97;--line:#34332f;
+    --accent:#7d9bff;--accent-ink:#0d0d0c;--ok:#5fd39a;--ok-bg:#16301f;--bad:#ff8a80;--bad-bg:#3a1a17;
+    --code-bg:#2a2a26;--chip:#2a2a26;--linux:#5c5c5c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151513;--card:#1f1f1c;--ink:#ecebe6;--muted:#a19f97;--line:#34332f;
+  --accent:#7d9bff;--accent-ink:#0d0d0c;--ok:#5fd39a;--ok-bg:#16301f;--bad:#ff8a80;--bad-bg:#3a1a17;
+  --code-bg:#2a2a26;--chip:#2a2a26;--linux:#5c5c5c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
+h2{font-size:1.1rem;margin:0 0 10px}
+h3{font-size:1rem;margin:18px 0 8px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.92rem}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:7px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:.92rem}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);margin-right:6px;border:1px solid var(--line)}
+.tag.b{color:#fff;border:0}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.progress>i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.q{font-size:1.05rem;margin:10px 0 14px}
+.q p{margin:0 0 8px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:5px}
+pre{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:.88rem;background:var(--code-bg);padding:12px;border-radius:10px;overflow-x:auto;margin:8px 0;line-height:1.7}
+pre code{background:none;padding:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 12px;cursor:pointer;font:inherit}
+.opt .k{flex:none;width:24px;height:24px;border-radius:6px;background:var(--chip);display:grid;place-items:center;font-size:.8rem;font-weight:600}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+input.gap{font:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:.9rem;border:0;border-bottom:2px solid var(--accent);background:transparent;color:var(--ink);padding:1px 4px;min-width:70px;outline:none;border-radius:0}
+input.gap:focus{background:var(--chip)}
+input.gap.ok{border-color:var(--ok);color:var(--ok)}
+input.gap.bad{border-color:var(--bad);color:var(--bad)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.95rem}
+.fb.ok{background:var(--ok-bg)}
+.fb.bad{background:var(--bad-bg)}
+.fb b.t{display:block;margin-bottom:4px}
+.fb .src{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.score{font-size:2.6rem;font-weight:700;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;min-width:60px}
+.bar>i{display:block;height:100%}
+ul.keys{margin:0;padding-left:20px}
+ul.keys li{margin-bottom:6px}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev:first-child{border-top:0}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+a{color:var(--accent)}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:10px 0}
+@media (max-width:560px){.score{font-size:2rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Plataforma de Estudio <small>Máster IA, Big Data y Cloud · EDEM · Bloque 1: Fundamentos · las 8 clases de ParaPracticar</small></h1>
+  <button class="theme" id="themeBtn" type="button">Tema</button>
+</header>
+<nav id="nav">
+  <button data-v="practica" class="on">Practicar</button>
+  <button data-v="examen">Simulacro de examen</button>
+  <button data-v="repaso">Repaso rápido</button>
+  <button data-v="progreso">Mi progreso</button>
+</nav>
+<main id="app"></main>
+</div>
+
+<script>
+/* ================== BANCO DE PREGUNTAS ================== */
+// Sale de los PDF de las carpetas ParaPracticar (temario completo y ejercicios resueltos de cada clase)
+// d = carpeta de la clase dentro de B1_Fundamentos y f = nombre de sus PDF (los enlaces son relativos a esta página)
+const BLOQUES = {
+  intro:{n:"Introducción", c:"var(--intro)", d:"1_IntroduccionInstalacionSoftware", f:"IntroduccionInstalacionSoftware"},
+  git:{n:"Git y GitHub", c:"var(--git)", d:"2_Git", f:"Git"},
+  linux:{n:"Linux", c:"var(--linux)", d:"3_Linux", f:"Linux"},
+  python:{n:"Python", c:"var(--python)", d:"4_ProgramacionBasicaPython", f:"ProgramacionBasicaPython"},
+  docker:{n:"Docker", c:"var(--docker)", d:"5_Docker", f:"Docker"},
+  gha:{n:"GitHub Actions", c:"var(--gha)", d:"6_GitActions", f:"GitActions"},
+  sql:{n:"SQL", c:"var(--sql)", d:"7_SQL", f:"SQL"},
+  ds:{n:"Librerías Data Science", c:"var(--ds)", d:"8_LibreriasDataSciencePython", f:"LibreriasDataSciencePython"}
+};
+const pdf = (b, tipo) => `../${BLOQUES[b].d}/ParaPracticar/${tipo === "temario" ? "TemarioCompletoClase" : "EjerciciosResueltos"}${BLOQUES[b].f}.pdf`;
+const enlaceTemario = b => `<a href="${pdf(b, "temario")}" target="_blank" rel="noopener">abrir temario</a>`;
+const NIVELES = {1:"Baja",2:"Media",3:"Alta"};
+const Q = [];
+let _b = "intro";
+function bloque(b){ _b = b; }
+// Test de opción múltiple: la primera opción es SIEMPRE la correcta (se barajan al mostrarlas)
+function mc(l, q, o, e, s){ Q.push({b:_b, l, t:"test", q, o, a:0, e, s}); }
+// Verdadero / Falso
+function vf(l, q, ok, e, s){ Q.push({b:_b, l, t:"vf", q, o:["Verdadero","Falso"], a: ok?0:1, e, s}); }
+// Rellenar huecos: cada @@ es un hueco; ans = una respuesta por hueco (o una lista de respuestas aceptadas)
+// En las clases de comandos y código las mayúsculas cuentan, como en la terminal; en Introducción y SQL no
+const DISTINGUE_MAYUS = new Set(["git","linux","python","docker","gha","ds"]);
+function hu(l, q, ans, e, s, ci){ Q.push({b:_b, l, t:"hueco", q, ans: ans.map(x => Array.isArray(x)?x:[x]), e, s, cs: DISTINGUE_MAYUS.has(_b) && !ci}); }
+// Igual que hu, pero sin distinguir mayúsculas (palabras, o instrucciones que admiten las dos formas)
+function hui(l, q, ans, e, s){ hu(l, q, ans, e, s, true); }
+
+/* ---------------------------- 1 · INTRODUCCIÓN E INSTALACIÓN ---------------------------- */
+bloque("intro");
+const IN = t => "Introducción · " + t;
+// ---- Baja
+mc(1, "¿Cuál es el orden del hilo conductor del bloque de Fundamentos?",
+  ["Git → Python → Docker → SQL → Data Science → APIs", "Python → Git → SQL → Docker → APIs → Data Science", "Docker → Git → Python → SQL → APIs → Data Science", "SQL → Python → Git → Docker → Data Science → APIs"],
+  "Instalación → Git → Python → Docker → SQL → Data Science → APIs → Vibe Coding. Cada pieza se apoya en la anterior: sin Git no puedes entregar y sin Python no hay Data Science.", IN("Bloque 1 · Hoja de ruta"));
+mc(1, "Escribes `docker --version` y responde con una versión. ¿Qué significa según la «regla de oro del setup»?",
+  ["Que la herramienta está instalada y en el PATH", "Que Docker Desktop está abierto y funcionando", "Que tienes la última versión", "Que la terminal es bash"],
+  "Si el comando de comprobación responde con una versión, la herramienta está instalada y la terminal sabe dónde está (PATH). Si sale `command not found`, no está instalada o no está en el PATH.", IN("Bloque 1 · La instalación de software"));
+vf(1, "Si `python --version` responde «command not found», una posible causa es que Python esté instalado pero no en el PATH.", true,
+  "Las dos causas típicas: no está instalado, o lo está pero la terminal no sabe dónde (no está en el PATH, o se llama `python3`). Primero cierra y abre la terminal; si sigue igual, reinstala marcando «Add Python to PATH».", IN("Bloque 1 · Regla de oro del setup"));
+mc(1, "¿Qué parte del sistema operativo es la única que habla directamente con el hardware?",
+  ["El kernel", "El navegador", "La terminal", "El editor VS Code"],
+  "El kernel es el núcleo del SO: reparte la CPU, asigna memoria y gestiona archivos y dispositivos. Las aplicaciones le piden recursos mediante llamadas al sistema.", IN("Bloque 5 · Sistema operativo"));
+mc(1, "¿Para qué tarea es más adecuada una GPU?",
+  ["Entrenar una red neuronal que reconoce imágenes", "Abrir un PDF", "Ejecutar un bucle `for` que suma 10 números", "Escribir un correo"],
+  "La GPU tiene miles de núcleos sencillos en paralelo, ideal para operaciones con matrices. Las tareas pequeñas y secuenciales van mejor en la CPU.", IN("Bloque 5 · CPU, GPU y TPU"));
+vf(1, "HTML es un lenguaje de programación.", false,
+  "HTML es un lenguaje de marcado: describe la estructura de una página (títulos, párrafos, enlaces) pero no tiene variables, condiciones ni bucles. La lógica en la web la pone JavaScript.", IN("Bloque 5 · Lenguajes de programación"));
+mc(1, "¿Qué protocolo y puerto usa normalmente una web cifrada?",
+  ["HTTPS, puerto 443", "HTTP, puerto 80", "SSH, puerto 22", "FTP, puerto 21"],
+  "HTTP usa el 80 y HTTPS (HTTP cifrado) el 443. SSH (terminal remota segura) usa el 22.", IN("Bloque 6 · Protocolos"));
+mc(1, "En criptografía asimétrica, ¿qué clave NO se comparte nunca?",
+  ["La privada", "La pública", "Las dos se comparten", "Ninguna, se comparten ambas por correo"],
+  "La pública se comparte con cualquiera (sirve para cifrar mensajes para ti). La privada nunca: descifra lo cifrado con tu pública y demuestra que eres tú.", IN("Bloque 7 · Encriptación"));
+mc(1, "Una web tarda 2 s la primera vez y 0,2 s la segunda. ¿Qué concepto lo explica?",
+  ["La caché", "Los logs", "El kernel", "La encriptación"],
+  "La primera visita es un fallo de caché (miss): hay que ir a la fuente lenta y se guarda una copia. La segunda es un acierto (hit): se responde desde la caché.", IN("Bloque 6 · Caché"));
+hu(1, "La clave pública generada con `ssh-keygen -t ed25519` se guarda en el archivo `~/.ssh/id_ed25519@@`.", [".pub"],
+  "`id_ed25519.pub` es la PÚBLICA (la que subes a GitHub). `id_ed25519` sin extensión es la PRIVADA: no la compartas nunca.", IN("Bloque 7 · Generar tu primera clave"));
+hu(1, "PostgreSQL escucha por defecto en el puerto @@.", ["5432"],
+  "Está en el rango de puertos registrados (1024–49151). Lo usarás mucho con Docker.", IN("Bloque 6 · Protocolos y puertos"));
+hu(1, "Comprobar la versión de Git instalada: `git @@`", [["--version", "version"]],
+  "Igual con `python --version`, `docker --version` o `code --version`.", IN("Bloque 1 · La instalación de software"));
+hu(1, "En Linux los logs del sistema están en la carpeta `/var/@@`; en Docker se ven con `docker @@ <contenedor>`.", ["log", "logs"],
+  "Un log es un archivo de texto con los acontecimientos de un sistema en orden cronológico. Es lo primero que se mira cuando algo falla.", IN("Bloque 6 · Logs"));
+hu(1, "El archivo con valores separados por comas en el que cada línea es una fila se llama @@.", [["CSV", ".csv"]],
+  "CSV = texto plano, una línea por fila. Se abre con Excel o con `pandas.read_csv`.", IN("Bloque 7 · Tipos de archivos"));
+hu(1, "Un acierto de caché se llama @@ y un fallo, @@ (en inglés).", ["hit", "miss"],
+  "Hit: el dato está en la caché, respuesta rápida. Miss: hay que ir a la fuente lenta y normalmente se guarda en caché para la próxima vez.", IN("Bloque 6 · Caché"));
+
+// ---- Media
+mc(2, "¿Qué principio del dato se incumple si un becario puede descargar los DNI de todos los clientes sin que nadie lo sepa?",
+  ["Seguridad", "Calidad", "Trazabilidad", "Gobierno"],
+  "Seguridad: todo acceso a datos se concede y se audita explícitamente. Aquí ni se concedió ni quedó registrado.", IN("Bloque 3 · Principios del dato"));
+mc(2, "El informe de ventas dice 1,2 M€ y nadie sabe de qué tabla ni de qué proceso sale la cifra. ¿Qué principio falla?",
+  ["Trazabilidad", "Seguridad", "Calidad", "Arquitectura"],
+  "Trazabilidad: poder seguir un dato desde su origen hasta su destino, técnica y funcionalmente.", IN("Bloque 3 · Principios del dato"));
+mc(2, "La columna `edad` tiene valores negativos. ¿Qué principio se incumple?",
+  ["Calidad", "Uso", "Gobierno", "Seguridad"],
+  "Calidad: los datos deben ser coherentes y aptos para el propósito del negocio durante todo el proceso. Una edad negativa (o una fecha de nacimiento en el futuro) es un error de calidad.", IN("Bloque 3 · Principios del dato"));
+mc(2, "Alguien crea una tabla nueva de clientes sin registrarla en ningún catálogo. ¿Qué principio falla?",
+  ["Gobierno", "Trazabilidad", "Calidad", "Uso"],
+  "Gobierno: los datos nuevos se catalogan, contabilizan, aceptan y organizan antes de estar disponibles (p. ej., un catálogo con dueño y descripción de cada tabla).", IN("Bloque 3 · Principios del dato"));
+mc(2, "¿Qué diferencia hay entre trazabilidad y uso?",
+  ["Trazabilidad sigue el camino del dato (origen → destino); uso sigue quién produce y quién consume para analizar impactos", "Son sinónimos", "Trazabilidad trata de permisos y uso de calidad", "Uso es el catálogo y trazabilidad la auditoría de accesos"],
+  "Ejemplo de uso: si cambio una columna, sé qué cuadros de mando se rompen. Ejemplo de trazabilidad: saber de qué tabla y proceso sale una cifra.", IN("Bloque 3 · Principios del dato"));
+mc(2, "¿Por qué no se borran los datos en bruto en cuanto se agregan?",
+  ["Porque su propósito es distinto: con ellos puedes recalcular agregaciones nuevas, corregir errores o entrenar modelos", "Porque la ley lo prohíbe siempre", "Porque los agregados ocupan más", "Porque los dashboards solo leen datos raw"],
+  "Una vez agregado, el detalle se pierde. Los datos raw deben ser representativos y aptos para su propósito, que no es el mismo que el de los agregados.", IN("Bloque 4 · Ciclo de vida del dato"));
+mc(2, "Clasifica el puerto 8080 según los rangos de la IANA.",
+  ["Registrado (1024–49151)", "Bien conocido (0–1023)", "Dinámico o privado (49152–65535)", "No existe, el máximo es 8000"],
+  "22 y 443 son bien conocidos; 5432 y 8080 registrados; 51000 dinámico. Hay 65 536 puertos (0–65535).", IN("Bloque 6 · Puertos"));
+mc(2, "¿Por qué un programa normal (sin ser administrador) no puede escuchar en el puerto 80 pero sí en el 8080?",
+  ["Porque los puertos 0–1023 son bien conocidos y abrirlos exige permisos de administrador", "Porque el 80 está siempre ocupado por Windows", "Porque el 8080 es más rápido", "Porque el 80 solo admite HTTPS"],
+  "Los puertos bien conocidos (0–1023) están reservados a protocolos estándar. Por eso en desarrollo se usan 8000, 8080, 3000…", IN("Bloque 6 · Puertos"));
+mc(2, "Una red social recibe 500 000 publicaciones por minuto. ¿Qué «V» del Big Data destaca?",
+  ["Velocidad", "Volumen", "Variedad", "Veracidad"],
+  "Velocidad: los datos llegan muy rápido, en tiempo real. Variedad sería guardar fotos, PDF y correos; Volumen, 20 años de transacciones.", IN("Bloque 7 · Big Data"));
+vf(2, "La IP identifica una máquina y el puerto identifica el programa dentro de ella.", true,
+  "Por eso `http://localhost:8080` significa «mi propio ordenador, programa que escucha en el puerto 8080».", IN("Bloque 6 · Puertos"));
+vf(2, "Si alguien quiere enviarte un documento cifrado que solo tú puedas leer, lo cifra con tu clave privada.", false,
+  "Lo cifra con tu clave PÚBLICA, y solo tu clave PRIVADA puede descifrarlo. La privada no se comparte nunca.", IN("Bloque 7 · Encriptación"));
+vf(2, "Python es un lenguaje compilado: se traduce entero a código máquina antes de ejecutarse.", false,
+  "Python (y JavaScript) es interpretado: un intérprete lo lee y ejecuta línea a línea. Compilados son C, Go o Rust.", IN("Bloque 5 · Lenguajes de programación"));
+hu(2, "El chip diseñado por Google solo para operaciones de tensores se llama @@.", ["TPU"],
+  "TPU = Tensor Processing Unit. Se usa para entrenar e inferir modelos de IA a gran escala en Google Cloud.", IN("Bloque 5 · CPU, GPU y TPU"));
+hu(2, "Generar un par de claves SSH: `@@ -t ed25519 -C \"tu_email@ejemplo.com\"`", ["ssh-keygen"],
+  "En clase se usó PuTTYgen en Windows; `ssh-keygen` es la forma equivalente en cualquier terminal.", IN("Bloque 7 · Generar tu primera clave"));
+hu(2, "La idea de la nube de pagar solo por lo que usas y crecer bajo demanda se resume en inglés como «pay as you @@».", ["grow"],
+  "Encaja con guardar datos en bruto: crecen sin parar y no tienes que comprar un servidor enorme de antemano.", IN("Bloque 4 · Ciclo de vida del dato"));
+hu(2, "Hay @@ puertos posibles, del 0 al 65535 (un número de 16 bits).", [["65536", "65 536", "65.536"]],
+  "La IANA los divide en bien conocidos (0–1023), registrados (1024–49151) y dinámicos (49152–65535).", IN("Bloque 6 · Puertos"));
+hu(2, "La ley que dice que la capacidad de cómputo se duplica cada ~2 años es la ley de @@.", ["Moore"],
+  "Es una de las piezas que explican por qué la IA explota ahora: cómputo y almacenamiento baratos.", IN("Bloque 2 · ¿Por qué ahora?"));
+hu(2, "Formato de texto clave-valor, anidable y muy usado en APIs: @@. Ejemplo: `{\"nombre\": \"Ana\", \"edad\": 30}`", [["JSON", ".json"]],
+  "CSV es tabular (una línea = una fila); JSON permite estructuras anidadas.", IN("Bloque 7 · Tipos de archivos"));
+
+// ---- Alta
+mc(3, "Un técnico externo necesita entrar por SSH al servidor sin que le des ninguna contraseña. ¿Cómo se hace?",
+  ["Él genera su par de claves y te da su clave PÚBLICA, que añades al servidor; entra con su privada", "Le das tu clave privada por correo", "Le das tu clave pública y entra con ella", "Se desactiva SSH y se usa HTTP"],
+  "La pública se puede compartir sin riesgo; la privada nunca sale del ordenador de su dueño. El servidor reconoce al técnico porque solo él tiene la privada que corresponde a esa pública.", IN("Ejercicio integrador · Seguridad"));
+mc(3, "Una empresa guarda fotos, PDF y correos de sus clientes. ¿Qué «V» del Big Data destaca?",
+  ["Variedad", "Velocidad", "Volumen", "Valor"],
+  "Variedad = muchos formatos (tablas, texto, imágenes, audio). Veracidad es la calidad y fiabilidad variable; Valor, lo que aportan al negocio.", IN("Bloque 7 · Big Data"));
+mc(3, "¿Qué diferencia hay entre una fuente de datos batch y una de streaming?",
+  ["Batch procesa por lotes cada cierto tiempo (p. ej. un fichero nocturno); streaming procesa según llegan los datos", "Batch es en la nube y streaming en local", "Streaming solo sirve para vídeo", "No hay diferencia, son dos nombres del mismo modo"],
+  "Ejemplo batch: las ventas del día cargadas cada noche. Ejemplo streaming: lecturas de un sensor cada segundo o pagos analizados al instante para detectar fraude.", IN("Bloque 2 · Ejercicios"));
+mc(3, "En el ciclo de vida del dato, ¿por qué se borran los datos agregados viejos?",
+  ["Porque ya no le son útiles al cliente y cuestan dinero", "Porque los datos raw los sustituyen", "Porque el gobierno del dato prohíbe guardarlos", "Porque los dashboards no los pueden leer"],
+  "Pasos: guardar en bruto → agregar → borrar datos viejos → dashboards → benefíciate de tus datos → impresiona a tus clientes.", IN("Bloque 4 · Ciclo de vida del dato"));
+mc(3, "El horario de clases de una app cambia una vez al día y tarda mucho en mostrarse. ¿Qué harías?",
+  ["Guardarlo en caché y invalidarlo cuando cambie (una vez al día)", "Borrar los logs", "Pasar el servidor a GPU", "Cifrarlo con la clave pública"],
+  "Es un dato que se lee mucho y cambia poco: candidato perfecto a caché. La clave es decidir cuándo se invalida (al publicar el horario nuevo).", IN("Ejercicio integrador · Rendimiento"));
+mc(3, "Lees este log. ¿Qué es lo primero que comprobarías?\n```\n2026-10-27 10:15:02 INFO Servidor arrancado en el puerto 8080\n2026-10-27 10:15:09 INFO GET /index.html 200\n2026-10-27 10:16:44 ERROR No se puede conectar a la base de datos (timeout)\n```",
+  ["Que la base de datos esté arrancada y accesible (host y puerto) desde el servidor", "Que el puerto 8080 esté libre", "Que `index.html` exista", "Que el log esté cifrado"],
+  "El fallo es a las 10:16:44: timeout al conectar con la base de datos. La web arrancó y sirvió `index.html` (200) sin problema.", IN("Bloque 6 · Logs"));
+mc(3, "¿Qué ventaja y qué desventaja tiene un CSV frente a un Excel para un programa?",
+  ["Ventaja: es texto plano fácil de leer y generar; desventaja: no tiene tipos, formatos, fórmulas ni varias pestañas", "Ventaja: tiene fórmulas; desventaja: es binario", "Ventaja: admite imágenes; desventaja: solo una columna", "No hay diferencias"],
+  "El `.xlsx` es una hoja de cálculo binaria con pestañas, formatos y fórmulas. El CSV es universal y ligero, pero todo es texto.", IN("Bloque 7 · Tipos de archivos"));
+vf(3, "Los puertos del rango 49152–65535 se asignan al vuelo a los clientes cuando inician una conexión.", true,
+  "Son los dinámicos o privados (también usados en P2P). Los servidores escuchan en puertos bien conocidos o registrados.", IN("Bloque 6 · Puertos"));
+vf(3, "En la analogía de clase, la CPU son mil estudiantes que hacen sumas sencillas a la vez y la GPU un catedrático que resuelve cualquier problema de uno en uno.", false,
+  "Es al revés: la CPU es el catedrático (pocos núcleos potentes y versátiles) y la GPU los mil estudiantes (miles de núcleos sencillos en paralelo).", IN("Bloque 5 · CPU, GPU y TPU"));
+vf(3, "Multiplicar dos matrices de 10 000 × 10 000 es una tarea típica de CPU porque es secuencial.", false,
+  "Es una tarea típica de GPU: miles de operaciones independientes en paralelo. Un bucle que suma 10 números sí es de CPU (poco trabajo y secuencial).", IN("Bloque 5 · Ejercicios"));
+hu(3, "Los datos se pueden seguir desde su origen hasta su destino: principio de @@. Las relaciones productor-consumidor para analizar impactos: principio de @@.", ["trazabilidad", "uso"],
+  "Los seis principios: calidad, seguridad, trazabilidad, uso, arquitectura y gobierno.", IN("Bloque 3 · Principios del dato"));
+hu(3, "Las cinco V del Big Data son volumen, velocidad, variedad, @@ y valor.", ["veracidad"],
+  "Veracidad = calidad y fiabilidad variable (p. ej., datos de redes sociales).", IN("Bloque 7 · Big Data"));
+hu(3, "Rangos de la IANA: bien conocidos del 0 al @@; registrados del 1024 al @@.", ["1023", "49151"],
+  "Dinámicos o privados: 49152–65535.", IN("Bloque 6 · Puertos"));
+hu(3, "Para hacer `git push` sin contraseña se sube la clave pública a GitHub en Settings → @@ and GPG keys.", ["SSH"],
+  "Se pega el contenido de `~/.ssh/id_ed25519.pub` (la pública, nunca la privada).", IN("Bloque 7 · Generar tu primera clave"));
+hu(3, "Un modelo en el que los servidores proveen recursos y los clientes los piden se llama arquitectura @@-@@.", ["cliente", "servidor"],
+  "El cliente hace una petición y el servidor da una respuesta. Puede ocurrir en red o dentro de un mismo ordenador.", IN("Bloque 6 · Arquitectura cliente-servidor"));
+hu(3, "Principio del dato que exige alinear las necesidades de datos con los principios de arquitectura y validarlas con los consumidores (antes de crear otra base de datos, comprobar si ya existe una fuente oficial): @@.", ["arquitectura"],
+  "Los otros cinco son calidad, seguridad, trazabilidad, uso y gobierno.", IN("Bloque 3 · Principios del dato"));
+
+/* ---------------------------- 2 · GIT Y GITHUB ---------------------------- */
+bloque("git");
+const GI = t => "Git · " + t;
+// ---- Baja
+mc(1, "¿Qué comando convierte la carpeta actual en un repositorio de Git?",
+  ["`git init`", "`git clone`", "`git start`", "`git new`"],
+  "Crea la carpeta oculta `.git`. La otra forma de tener un repositorio es clonar uno existente con `git clone url`.", GI("Bloque 2 · Ramas y etiquetas"));
+mc(1, "¿Qué comando pasa los cambios del working directory al stage?",
+  ["`git add`", "`git commit`", "`git push`", "`git stage`"],
+  "Zonas: working directory → `git add` → stage → `git commit` → repositorio local → `git push` → remoto.", GI("Bloque 3 · Las cuatro zonas"));
+mc(1, "¿Qué comando sube tus commits al repositorio remoto (GitHub)?",
+  ["`git push`", "`git pull`", "`git fetch`", "`git commit`"],
+  "`git commit` guarda en local; `git push` sube al remoto; `git pull`/`git fetch` traen del remoto.", GI("Bloque 3 · Comandos básicos"));
+mc(1, "¿Quién creó Git y en qué año?",
+  ["Linus Torvalds, en 2005", "Linus Torvalds, en 1991", "GitHub, en 2008", "Microsoft, en 2000"],
+  "Lo creó en 2005 para gestionar el núcleo de Linux cuando BitKeeper dejó de ser gratuito. (Linux sí es de 1991.)", GI("Bloque 2 · El origen"));
+mc(1, "¿Qué comando muestra en qué zona está cada fichero (sin seguir, modificado, en el stage)?",
+  ["`git status`", "`git log`", "`git diff`", "`git remote -v`"],
+  "`git log` muestra el historial, `git diff` los cambios línea a línea y `git remote -v` a qué remoto está conectado.", GI("Bloque 3 · Comandos básicos"));
+vf(1, "`trabajo_final_DEFINITIVO_ahora_si.docx` es una forma válida de control de versiones.", false,
+  "No sabes qué cambió entre copias, ni quién, ni por qué, y combinar el trabajo de dos personas es manual. Eso es justo lo que resuelve un VCS.", GI("Bloque 1 · Por qué un VCS"));
+vf(1, "Un commit se identifica con un hash SHA-1 de 40 caracteres, aunque basta con los primeros 6 o 7 para referirse a él.", true,
+  "Por ejemplo `git show 5b16a5`.", GI("Bloque 2 · Qué es un commit"));
+vf(1, "Git no guarda carpetas vacías.", true,
+  "Por convención se mete un fichero vacío `.gitkeep` para que la carpeta exista en el repo. No es especial para Git: es un nombre acordado.", GI("Bloque 9 · .gitignore y .gitkeep"));
+hu(1, "Crear un commit con lo que hay en el stage: `git @@ -m \"Añadir README inicial\"`", ["commit"],
+  "El mensaje responde al «por qué» (why) de las cinco W.", GI("Bloque 3 · Un repositorio desde cero"));
+hu(1, "Copiar un repositorio remoto con todo su historial: `git @@ git@github.com:usuario/mi-repo.git`", ["clone"],
+  "Además deja configurado el remoto `origin`.", GI("Bloque 3 · Comandos básicos"));
+hu(1, "Ver el historial resumido en una línea por commit: `git log --@@`", ["oneline"],
+  "Con `--graph --decorate --all` ves también las ramas.", GI("Bloque 3 · Comandos básicos"));
+hu(1, "Configurar tu nombre una vez por ordenador: `git config @@ user.name \"Tu Nombre\"`", ["--global"],
+  "Igual con `user.email`. Se comprueba con `git config --list`.", GI("Bloque 3 · Configuración inicial"));
+hu(1, "El fichero con los patrones de ficheros que Git no debe seguir se llama @@.", [".gitignore"],
+  "Entornos virtuales, cachés, `.env`, datos pesados… Plantillas en github.com/github/gitignore.", GI("Bloque 9 · .gitignore"));
+hu(1, "El commit en el que estás ahora (normalmente el último de tu rama) se llama @@.", ["HEAD"],
+  "`HEAD~1` es el anterior, `HEAD~5` cinco posiciones antes.", GI("Bloque 2 · Qué es un commit"));
+hui(1, "Una petición en GitHub para mezclar una rama en otra revisándola antes se llama Pull @@.", ["Request"],
+  "PR: creas rama, haces commits, `git push -u origin feature-x`, abres la PR, se revisa y se mergea.", GI("Bloque 7 · Pull Requests"));
+
+// ---- Media
+mc(2, "¿Qué diferencia hay entre `git pull` y `git fetch`?",
+  ["`pull` trae los commits y los mezcla en tu rama (fetch + merge); `fetch` solo los trae sin mezclar", "Son iguales", "`fetch` sube y `pull` baja", "`pull` borra los cambios locales"],
+  "Con `fetch` puedes revisar lo que hay en el remoto antes de mezclarlo.", GI("Bloque 3 · Comandos básicos"));
+mc(2, "Tienes un commit en `main` y otro en `feature-dashboard` desde que saliste. ¿Qué hace `git merge feature-dashboard` desde `main`?",
+  ["Crea un commit de merge con dos padres", "Un fast-forward", "Borra la rama feature-dashboard", "Da error siempre"],
+  "Fast-forward solo ocurre si `main` no había avanzado: Git solo mueve el puntero. Si las dos ramas tienen commits nuevos, se crea un commit de merge (estrategia `ort`).", GI("Bloque 4 · Merge"));
+mc(2, "¿Qué hace `git switch -c feature-login`?",
+  ["Crea la rama y se cambia a ella (equivale a `git checkout -b`)", "Solo crea la rama", "Borra la rama", "Mezcla la rama en main"],
+  "`git branch` lista las ramas; el `*` marca la actual.", GI("Bloque 4 · Trabajar en una rama"));
+mc(2, "¿Qué diferencia hay entre una rama y una etiqueta (tag)?",
+  ["La rama es una etiqueta móvil que avanza con cada commit; el tag es un nombre fijo para un commit concreto", "Son lo mismo", "El tag se mueve y la rama no", "Las ramas solo existen en GitHub"],
+  "Para marcar la versión que entregaste el viernes usarías un tag (`git tag v1.0`).", GI("Bloque 2 · Ramas y etiquetas"));
+mc(2, "En un sistema distribuido, ¿cuántos pasos hacen falta para que un compañero vea tu cambio?",
+  ["4: tú commit, tú push, él pull (trae) y su copia de trabajo se actualiza", "2: commit y update", "1: commit", "3: add, commit y push"],
+  "En el centralizado son 2 (commit directo al servidor y update). En Git, `pull` hace las dos últimas cosas a la vez.", GI("Bloque 1 · Centralizado frente a distribuido"));
+mc(2, "Estás en el tren sin conexión. ¿Puedes hacer commits?",
+  ["Con Git sí (los commits son locales); con SVN no (el commit va al servidor central)", "Con los dos sí", "Con ninguno", "Con SVN sí y con Git no"],
+  "Ventajas del distribuido: trabajas sin conexión, cada copia es una copia de seguridad completa y las ramas son rápidas.", GI("Bloque 1 · Centralizado frente a distribuido"));
+mc(2, "Has añadido `secretos.env` al stage por error. ¿Cómo lo sacas sin perder el fichero?",
+  ["`git restore --staged secretos.env`", "`git restore secretos.env`", "`git reset --hard`", "`rm secretos.env`"],
+  "`--staged` lo saca del stage y sigue modificado en tu carpeta. `git restore fichero` sin `--staged` descarta los cambios (se pierden).", GI("Bloque 6 · Deshacer cambios"));
+mc(2, "Te has equivocado en el mensaje del último commit y aún no has hecho push. ¿Qué usas?",
+  ["`git commit --amend`", "`git revert HEAD`", "`git reset --hard HEAD~1`", "`git restore --staged`"],
+  "`--amend` reemplaza el último commit. Como reescribe el historial, úsalo solo con commits no subidos.", GI("Bloque 6 · Deshacer cambios"));
+mc(2, "Durante un merge hay conflicto y prefieres dejarlo para mañana. ¿Qué comando usas?",
+  ["`git merge --abort`", "`git merge --stop`", "`git reset --soft`", "`git stash drop`"],
+  "Abandona el merge y deja todo como estaba antes de empezarlo.", GI("Bloque 5 · Conflictos"));
+vf(2, "Si una rama cambia la línea 1 y otra la línea 10 del mismo fichero, siempre hay conflicto.", false,
+  "Un conflicto ocurre cuando dos ramas cambian las MISMAS líneas. Cambios en líneas distintas Git los mezcla solo.", GI("Bloque 5 · Conflictos"));
+vf(2, "`git clone` y fork son lo mismo: los dos son comandos de Git.", false,
+  "Clone es un comando de Git y deja la copia en tu ordenador. Fork es un botón de GitHub y deja la copia en tu cuenta de GitHub, para proponer cambios a un repo ajeno.", GI("Bloque 8 · Forks"));
+vf(2, "En las ramas de Git, crear, cambiar, mezclar y borrar es instantáneo porque una rama es solo una etiqueta móvil que apunta al último commit.", true,
+  "Por eso se dice que las ramas son «baratas»: permiten el desarrollo no lineal.", GI("Bloque 2 · Ramas y etiquetas"));
+hu(2, "Mostrar los cambios ya preparados (en el stage): `git diff @@`", ["--staged"],
+  "`git diff` sin nada muestra lo que ha cambiado y aún NO está en el stage.", GI("Bloque 3 · Comandos básicos"));
+hu(2, "Conectar tu repo local con GitHub: `git remote @@ origin git@github.com:usuario/mi-repo.git`", ["add"],
+  "Después `git push -u origin main`.", GI("Bloque 7 · Del repositorio local a GitHub"));
+hu(2, "Subir la rama y dejarla enlazada para que luego baste con `git push`: `git push @@ origin main`", ["-u"],
+  "`-u` (upstream) guarda la relación entre tu rama local y la remota.", GI("Bloque 7 · Del repositorio local a GitHub"));
+hu(2, "Hacer commit añadiendo directamente los ficheros que ya están seguidos: `git commit @@ \"Describir el proyecto\"`", ["-am"],
+  "`-a` añade los ficheros ya seguidos (no los nuevos) y `-m` el mensaje.", GI("Bloque 3 · Un repositorio desde cero"));
+hu(2, "Borrar una rama ya mezclada: `git branch @@ feature-login`", ["-d"],
+  "Con `-d` Git se niega si la rama no está mezclada (con `-D` fuerza).", GI("Bloque 4 · Merge"));
+hu(2, "Etiquetar el commit actual como versión: `git @@ v1.0`", ["tag"],
+  "En `git log --decorate` aparecerá `tag: v1.0`.", GI("Bloque 4 · Merge"));
+hu(2, "En un fork, el repo original se suele llamar @@ y tu fork, @@.", ["upstream", "origin"],
+  "`git remote add upstream https://github.com/AUTOR/proyecto.git` y para ponerte al día: `git fetch upstream && git merge upstream/main`.", GI("Bloque 8 · Forks"));
+hu(2, "Marcadores de conflicto: tu versión va entre `<<<<<<< HEAD` y `@@`, y la de la otra rama hasta `>>>>>>> feature-c`.", ["======="],
+  "Resolver = editar el fichero, borrar los marcadores, `git add` y `git commit`.", GI("Bloque 5 · Conflictos"));
+
+// ---- Alta
+mc(3, "Un commit ya subido a GitHub ha roto el programa. ¿Cómo lo deshaces correctamente?",
+  ["`git revert <commit>`: crea un commit nuevo que hace lo contrario sin reescribir el historial", "`git reset --hard HEAD~1` y `git push`", "`git commit --amend`", "`git restore .`"],
+  "`reset` y `--amend` reescriben el historial: solo con commits no subidos. Si ya hiciste push, tus compañeros tienen esos commits: usa `revert`.", GI("Bloque 6 · Deshacer cambios"));
+mc(3, "¿Qué hace `git reset --soft HEAD~1`?",
+  ["Deshace el último commit y deja sus cambios en el stage", "Deshace el último commit y borra los cambios", "Crea un commit que deshace el anterior", "Cambia el mensaje del último commit"],
+  "`--soft` conserva los cambios en el stage; `--hard` los borra sin preguntar.", GI("Bloque 6 · Deshacer cambios"));
+mc(3, "Subiste `.env` con una contraseña hace dos commits. ¿Basta con añadirlo al `.gitignore`?",
+  ["No: `.gitignore` solo afecta a ficheros no seguidos; hay que hacer `git rm --cached .env` y cambiar la contraseña porque ya está en el historial", "Sí, Git lo borra del historial", "Sí, si haces `git pull`", "No, hay que borrar el repositorio entero"],
+  "Una contraseña que estuvo en el historial hay que considerarla comprometida.", GI("Bloque 9 · .gitignore y .gitkeep"));
+mc(3, "¿Qué significa `ORIG_HEAD` justo después de un merge?",
+  ["Dónde estaba HEAD antes del merge (para poder deshacerlo)", "El primer commit del repositorio", "La rama remota origin", "El commit de merge"],
+  "También se fija tras un `reset`. `main@{2026-01-01}` sería dónde estaba main en esa fecha.", GI("Bloque 2 · Qué es un commit"));
+mc(3, "Ordena por antigüedad: Git, CVS, RCS, SVN, SCCS.",
+  ["SCCS (1972) → RCS (1982) → CVS (1986) → SVN (2000) → Git (2005)", "RCS → SCCS → SVN → CVS → Git", "Git → SVN → CVS → RCS → SCCS", "CVS → SCCS → RCS → Git → SVN"],
+  "1.ª generación local (SCCS, RCS), 2.ª centralizada (CVS, Perforce, SVN, TFS), 3.ª distribuida (BitKeeper, Mercurial, Bazaar, Git).", GI("Bloque 1 · Breve historia"));
+mc(3, "Quieres que nadie pueda subir directamente a `main` y que el merge solo se active con la PR aprobada. ¿Qué configuras?",
+  ["Settings > Branches > ruleset sobre main con «Require a pull request before merging» y «Require approvals: 1»", "Settings > Collaborators > Add people", "Un `.gitignore` con `main`", "Un tag protegido v1.0"],
+  "Los colaboradores (Settings > Collaborators) pueden hacer push; la protección de rama obliga a pasar por PR aprobada.", GI("Bloque 7 · Reglas: proteger main"));
+mc(3, "En la revisión de una PR, ¿qué tres opciones da «Review changes»?",
+  ["Comment, Approve o Request changes", "Merge, Close o Reopen", "Accept current, Accept incoming o Accept both", "Push, Pull o Fetch"],
+  "«Accept current / incoming / both» son los botones de los editores para resolver conflictos.", GI("Bloque 7 · Pull Requests"));
+mc(3, "Haces `git push` y te lo rechaza porque un compañero subió antes un cambio. ¿Qué haces?",
+  ["`git pull` (fetch + merge), resuelves el conflicto si lo hay, commit y vuelves a hacer push", "`git push --force` siempre", "Borras tu repo y clonas de nuevo", "`git reset --hard` y push"],
+  "Es el punto 10 del ejercicio integrador: simular a un compañero, provocar el rechazo y resolverlo.", GI("Ejercicio integrador · ejercicio-git"));
+vf(3, "Un commit o PR con `Fixes #12` en la descripción cierra la issue 12 al mezclarse.", true,
+  "Las issues sirven para tareas, errores o propuestas; Discussions es el foro del repositorio.", GI("Bloque 9 · GitHub más allá de Git"));
+vf(3, "Si creas un repositorio público llamado exactamente como tu usuario (`usuario/usuario`) con un README.md, ese README aparece en tu perfil.", true,
+  "Es el «repo de perfil».", GI("Bloque 7 · Primeros pasos"));
+vf(3, "En GitHub puedes seguir usando tu contraseña de la cuenta para hacer `git push` desde la terminal.", false,
+  "GitHub ya no acepta contraseñas en la terminal: se usa una clave SSH, un token o el inicio de sesión de GitHub Desktop / VS Code.", GI("Bloque 7 · Primeros pasos"));
+hu(3, "Dejar de seguir `.env` sin borrarlo de tu carpeta: `git rm @@ .env`", ["--cached"],
+  "Después añádelo al `.gitignore` y haz commit.", GI("Bloque 9 · .gitignore"));
+hu(3, "En un `.gitignore`, ignorar todos los CSV salvo uno:\n```\n*.csv\n@@datos/ejemplo.csv\n```", ["!"],
+  "`!` marca una excepción: ese fichero sí se sigue.", GI("Bloque 9 · .gitignore"));
+hu(3, "Deshacer el último commit sin conservar nada: `git reset @@ HEAD~1`", ["--hard"],
+  "Borra el trabajo sin preguntar. Con `--soft` los cambios quedan en el stage.", GI("Bloque 6 · Deshacer cambios"));
+hu(3, "Mantener tu fork al día con el original: `git fetch upstream && git merge @@/main`", ["upstream"],
+  "Primero se añade el remoto: `git remote add upstream <url-del-original>`.", GI("Bloque 8 · Forks"));
+hu(3, "Probar la conexión SSH con GitHub: `ssh @@ git@github.com`", ["-T"],
+  "Si va bien responde «Hi usuario! You've successfully authenticated».", GI("Bloque 7 · Primeros pasos"));
+hu(3, "El commit 3 posiciones antes de HEAD se escribe `HEAD@@`.", ["~3"],
+  "`5b16a5~2` sería 2 posiciones antes del commit 5b16a5.", GI("Bloque 2 · Qué es un commit"));
+hui(3, "Las cinco W de un VCS: who, what, where, when y @@ (el mensaje del commit).", ["why"],
+  "Who = autor; what = qué cambió; where = fichero, versión o rama; when = fecha y hora; why = mensaje.", GI("Bloque 1 · Por qué un VCS"));
+
+/* ---------------------------- 3 · LINUX ---------------------------- */
+bloque("linux");
+const LI = t => "Linux · " + t;
+// ---- Baja
+mc(1, "¿Qué comando muestra la carpeta en la que estás?",
+  ["`pwd`", "`cd`", "`ls`", "`printf`"],
+  "pwd = print working directory.", LI("Bloque 3 · Moverse y mirar"));
+mc(1, "¿Qué comando sube una carpeta (al directorio padre)?",
+  ["`cd ..`", "`cd /`", "`cd ~`", "`cd -`"],
+  "`..` es el directorio padre; `/` es la raíz y `~` tu carpeta personal.", LI("Bloque 3 · Moverse y mirar"));
+mc(1, "Para crear una carpeta `nueva` y un archivo vacío dentro, ¿qué secuencia es correcta?",
+  ["`mkdir nueva; touch nueva/a.txt`", "`touch nueva; mkdir nueva/a.txt`", "`mkfile nueva; create nueva/a.txt`", "`cp nueva; mv nueva/a.txt`"],
+  "`mkdir` crea carpetas y `touch` archivos vacíos.", LI("Bloque 3 · Ejercicios"));
+mc(1, "¿Cuál es la principal razón por la que hay que saber Linux en ciencia de datos e IA?",
+  ["La mayoría de los servidores donde se entrena y ejecuta IA funcionan con Linux", "Visualiza mejor los datos", "Es el único sistema compatible con Python", "Porque lo dice la profesora"],
+  "Además, Docker, Git, Terraform o Kubernetes se manejan desde una terminal Linux, y al desplegar en GCP o AWS estarás en Linux.", LI("Bloque 1 · ¿Por qué lo necesito?"));
+mc(1, "¿Cómo puedo ver los permisos de una carpeta?",
+  ["`ls -l`", "`ls -r`", "`ls -t`", "`ls -a`"],
+  "`-l` es el formato largo: permisos, propietario, grupo, tamaño, fecha y nombre.", LI("Bloque 5 · Partes de un comando"));
+mc(1, "Antes de instalar un paquete con apt, ¿qué haces primero?",
+  ["`apt update`", "`apt upgrade`", "`apt install x`", "`apt search x`"],
+  "`apt update` descarga la lista actualizada de paquetes. Sin él, en un contenedor recién creado verás «Unable to locate package».", LI("Bloque 8 · apt"));
+vf(1, "`/` y `/root` son lo mismo.", false,
+  "`/` es la raíz del sistema de archivos; `/root` es solo la carpeta personal del usuario root.", LI("Bloque 4 · Directorios clave"));
+vf(1, "`rm` no tiene papelera: lo borrado no se recupera.", true,
+  "Revisa la ruta antes de pulsar Enter, sobre todo con `rm -r`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+vf(1, "Linux distingue mayúsculas: `ls -l` funciona pero `LS -L` no existe.", true,
+  "También en los nombres de archivos: `Notas.txt` y `notas.txt` son distintos.", LI("Bloque 5 · Partes de un comando"));
+hu(1, "Crear un archivo vacío: `@@ apuntes.txt`", ["touch"],
+  "Para una carpeta: `mkdir`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(1, "Mostrar el contenido de un archivo: `@@ apuntes.txt`", ["cat"],
+  "Para editarlo: `nano apuntes.txt` (Ctrl+O guarda, Ctrl+X sale).", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(1, "Mover o renombrar: `@@ viejo.txt nuevo.txt`", ["mv"],
+  "Copiar sería `cp`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(1, "Copiar una carpeta con todo su contenido: `cp @@ ejercicios_clase ejercicios_linux`", ["-r"],
+  "`-r` = recursivo. Igual para borrar una carpeta con todo: `rm -r`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(1, "Borrar una carpeta VACÍA: `@@ vacia`", ["rmdir"],
+  "Si tiene contenido, `rmdir` falla: hay que usar `rm -r`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(1, "Instalar git sin que pregunte: `apt install @@ git`", ["-y"],
+  "`-y` responde «sí» automáticamente.", LI("Bloque 8 · apt"));
+hu(1, "La carpeta personal del usuario actual se representa con el símbolo @@.", ["~"],
+  "Para sofía es `/home/sofia`; para root es `/root`.", LI("Bloque 2 · Símbolos básicos"));
+
+// ---- Media
+mc(2, "Estás en `/home/sofia/documentos` y quieres `informe.docx`, que está en `/home/sofia`. ¿Qué ruta relativa sirve?",
+  ["`../informe.docx`", "`./home/sofia/informe.docx`", "`/home/sofia/documentos/informe.docx`", "`/root/home/sofia/informe.docx`"],
+  "`..` sube a `sofia`. Las que empiezan por `/` son absolutas.", LI("Bloque 2 · Rutas"));
+mc(2, "¿Qué hace `ls -d /etc/[!ae]*`?",
+  ["Lista lo de /etc cuyo nombre NO empieza por a ni por e", "Lista lo que empieza por a o e", "Borra los archivos que empiezan por a o e", "Lista el contenido de las carpetas a y e"],
+  "`[abc]` = uno de esos caracteres; `[!abc]` = cualquiera excepto esos. `-d` lista la carpeta en sí, no su contenido.", LI("Bloque 4 · Comodines"));
+mc(2, "¿Qué devuelve `ls /etc/hos?s`?",
+  ["`hosts` (el `?` es exactamente un carácter)", "Todos los archivos que empiezan por hos", "Un error: `?` no es un comodín", "Solo `hos`"],
+  "`*` = cero o más caracteres; `?` = exactamente uno.", LI("Bloque 4 · Comodines"));
+mc(2, "¿Cuáles son las tres categorías de usuarios a las que `chmod` asigna permisos?",
+  ["Propietario, grupo y otros", "Lectura, escritura y ejecución", "Usuario, sistema y administrador", "Archivos, directorios y enlaces"],
+  "u (usuario/propietario), g (grupo), o (otros) y a (todos). r, w y x son los permisos, no las categorías.", LI("Bloque 6 · chmod"));
+mc(2, "¿Qué significan los permisos `644`?",
+  ["rw-r--r--: el dueño lee y escribe; grupo y otros solo leen", "rwxr-xr-x", "rwx------", "Todos leen, escriben y ejecutan"],
+  "r=4, w=2, x=1. 6 = 4+2 = rw-; 4 = r--. Típico de archivos. 755 es típico de directorios y scripts.", LI("Bloque 6 · chmod octal"));
+mc(2, "En un directorio, ¿qué permite el permiso `x`?",
+  ["Entrar en él (`cd`)", "Listar los nombres", "Crear o borrar archivos dentro", "Ejecutarlo como programa"],
+  "En directorios: r = listar, w = crear/borrar/renombrar dentro, x = entrar. En archivos: r leer, w modificar, x ejecutar.", LI("Bloque 5 · Cómo leer los permisos"));
+mc(2, "¿Qué diferencia hay entre `>` y `>>`?",
+  ["`>` sobrescribe el archivo; `>>` añade al final", "Son iguales", "`>>` sobrescribe y `>` añade", "`>` muestra en pantalla y `>>` guarda"],
+  "`echo \"línea 1\" > notas.txt` y luego `echo \"línea 2\" >> notas.txt` deja las dos líneas.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+mc(2, "Sales de un contenedor de Ubuntu con `exit`. ¿Cómo vuelves a entrar al MISMO contenedor sin perder lo que creaste?",
+  ["`docker start -ai ubuntu`", "`docker run -it --name ubuntu ubuntu:latest`", "`docker exec ubuntu`", "`docker pull ubuntu`"],
+  "Un nuevo `docker run` crearía un contenedor nuevo y vacío (y daría error porque el nombre ubuntu ya existe).", LI("Bloque 4 · Un Linux para practicar con Docker"));
+vf(2, "Con `&&` el segundo comando solo se ejecuta si el primero va bien.", true,
+  "Ejemplo: `mkdir -p src/utils && touch src/utils/helpers.py`.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+vf(2, "Un archivo con permisos `-rw-------` puede leerlo otro usuario de su mismo grupo.", false,
+  "Solo el dueño tiene permisos (lectura y escritura). El grupo y los otros no tienen ninguno. Tampoco el dueño puede ejecutarlo (no hay x).", LI("Bloque 5 · Ejercicios"));
+vf(2, "Una variable creada con `export CIUDAD=\"Valencia\"` sigue existiendo después de cerrar la terminal.", false,
+  "Solo dura en esa terminal. Para que sea permanente hay que añadirla a `~/.bashrc` y recargar con `source ~/.bashrc`.", LI("Bloque 9 · Variables de entorno"));
+hu(2, "Crear carpetas intermedias sin error si ya existen: `mkdir @@ src/utils`", ["-p"],
+  "Sin `-p`, `mkdir src/utils` falla si `src` no existe.", LI("Bloque 3 · Crear, ver, copiar, mover y borrar"));
+hu(2, "Dar permiso de ejecución al propietario: `chmod @@ script.sh`", ["u+x"],
+  "Notación simbólica: quién (u, g, o, a) + operación (+, -, =) + permisos (r, w, x).", LI("Bloque 6 · chmod simbólico"));
+hu(2, "Cambiar el propietario de una carpeta a pepe (usuario y grupo): `@@ pepe:pepe /home/pepe`", ["chown"],
+  "chown = change owner. Con `-R` se aplica a todo lo de dentro.", LI("Bloque 6 · Crear un usuario"));
+hu(2, "Cambiar al usuario pepe cargando su entorno: `@@ - pepe`", ["su"],
+  "su = switch user; el `-` te lleva a su HOME con su entorno. `exit` vuelve a root.", LI("Bloque 6 · Crear un usuario"));
+hu(2, "Buscar texto ignorando mayúsculas: `grep @@ \"error\" app.log`", ["-i"],
+  "`-r` busca en subcarpetas y `-n` muestra el número de línea.", LI("Bloque 7 · grep"));
+hu(2, "Buscar todos los `.py` desde la carpeta actual: `find . @@ '*.py'`", ["-name"],
+  "Los comodines del patrón van entre comillas para que no los expanda la shell.", LI("Bloque 7 · find"));
+hu(2, "La primera línea de un script, que indica qué intérprete lo ejecuta, es `@@/bin/bash` (el shebang).", ["#!"],
+  "Después: `chmod +x hola.sh` y `./hola.sh`.", LI("Bloque 9 · Scripting"));
+hu(2, "Listar también los archivos ocultos (los que empiezan por punto): `ls @@ /`", ["-a"],
+  "`ls -R` es recursivo (entra en subcarpetas).", LI("Bloque 4 · Comodines"));
+
+// ---- Alta
+mc(3, "Interpreta `drwxr-x--- 2 ana devs 4096 ... informes`.",
+  ["Directorio de ana; ana todo, el grupo devs leer y entrar, otros nada", "Archivo de devs; todos leen", "Enlace de ana; otros pueden escribir", "Directorio de devs; ana solo lee"],
+  "d = directorio; rwx (dueño ana), r-x (grupo devs: listar y entrar), --- (otros: nada). En octal: 750.", LI("Bloque 5 · Ejercicios"));
+mc(3, "¿Por qué es peligroso olvidar la `-a` en `usermod -aG sudo pepe`?",
+  ["Sin `-a`, `-G` reemplaza todos los grupos secundarios de pepe por solo `sudo`", "Porque pepe se borra", "Porque no se instala sudo", "No pasa nada, `-a` es opcional"],
+  "`-a` añade (append) al grupo sin quitarle de los demás; `-G` indica el grupo.", LI("Bloque 8 · root y sudo"));
+mc(3, "Ejecutas `hola.sh` sin `./` delante. ¿Qué pasa normalmente?",
+  ["«command not found»: la shell busca el comando en las carpetas del PATH, no en la carpeta actual", "Se ejecuta igual", "Se borra el script", "Pide la contraseña de root"],
+  "`./` = «el archivo que está en esta carpeta». Si además no le diste `chmod +x`, da «Permission denied».", LI("Bloque 9 · Scripting"));
+mc(3, "¿Qué hace `find / -type d -name 'Prueba' 2>/dev/null`?",
+  ["Busca desde la raíz carpetas llamadas Prueba y oculta los mensajes de error (p. ej. «Permiso denegado»)", "Borra la carpeta Prueba", "Busca archivos con la palabra Prueba dentro", "Crea Prueba en /dev/null"],
+  "`-type d` = directorio (f = fichero). `2>` redirige los errores; `/dev/null` los descarta.", LI("Bloque 7 · find"));
+mc(3, "¿Qué hace `find /home -maxdepth 2 -type d -name 'pepe'`?",
+  ["Busca directorios llamados pepe dentro de /home sin bajar más de 2 niveles", "Busca archivos pepe en todo el disco", "Lista los 2 primeros archivos de pepe", "Cambia los permisos de pepe a 2"],
+  "`-maxdepth 0` = solo la ruta inicial; 1 = sin entrar en subcarpetas.", LI("Bloque 7 · find"));
+mc(3, "Quieres que un usuario normal pueda usar `sudo` en el contenedor de Ubuntu. ¿Qué pasos hacen falta?",
+  ["Instalar sudo (`apt install sudo`), añadirlo al grupo con `usermod -aG sudo pepe` y anteponer `sudo` al comando", "Solo escribir `sudo` delante", "Darle permisos 777 a /root", "Hacer `chown pepe /`"],
+  "En el contenedor sudo no viene instalado. Si ya eres root no lo necesitas.", LI("Bloque 8 · root y sudo"));
+mc(3, "En este script, ¿qué es `$1`?\n```\n#!/bin/bash\nNOMBRE=$1\necho \"Hola, $NOMBRE. Hoy es $(date +%d/%m/%Y)\"\n```",
+  ["El primer argumento que se pasa al ejecutar el script (`./saluda.sh Oscar`)", "El primer archivo de la carpeta", "La primera variable de entorno", "El número de argumentos"],
+  "`$(...)` ejecuta un comando y mete su salida en el texto.", LI("Bloque 9 · Scripting"));
+vf(3, "Los comodines (`*`, `?`, `[ ]`) los expande la propia shell antes de ejecutar el comando.", true,
+  "Por eso en `find -name '*.py'` el patrón va entre comillas: para que lo reciba find y no la shell.", LI("Bloque 4 · Comodines"));
+vf(3, "`useradd -m pepe` crea el usuario y su carpeta `/home/pepe` con el propietario correcto en un solo paso.", true,
+  "Sin `-m` hay que hacer a mano `mkdir /home/pepe` y `chown pepe:pepe /home/pepe`.", LI("Bloque 6 · Crear un usuario"));
+vf(3, "`chmod o=r datos.csv` añade lectura a «otros» conservando los permisos que ya tuvieran.", false,
+  "`=` fija EXACTAMENTE esos permisos: otros quedan solo con lectura (se les quita w y x si los tenían). Para añadir sin tocar lo demás sería `o+r`.", LI("Bloque 6 · chmod simbólico"));
+hu(3, "`rwxr-x---` en octal es @@; `rw-rw-r--` es @@.", ["750", "664"],
+  "rwx=7, r-x=5, ---=0; rw-=6, r--=4.", LI("Bloque 6 · chmod octal"));
+hu(3, "Quitar todos los permisos a «otros» en `secreto.txt` sin tocar lo demás: `chmod @@ secreto.txt`", [["o-rwx", "o="]],
+  "`o-rwx` quita los tres; `o=` los fija a nada. Ambos dejan intactos dueño y grupo.", LI("Bloque 6 · Ejercicios"));
+hu(3, "Hacer permanente una variable: añadir `export CURSO=\"Master IA\"` al archivo `~/@@` y recargarlo con `@@ ~/.bashrc`.", [".bashrc", "source"],
+  "`~/.bashrc` se lee cada vez que abres bash.", LI("Bloque 9 · Variables permanentes"));
+hu(3, "Mostrar con número de línea dónde aparece Hola en todos los archivos de ~/proyecto: `grep @@ \"Hola\" ~/proyecto`", [["-rn", "-nr", "-r -n", "-n -r"]],
+  "`-r` recursivo y `-n` número de línea.", LI("Bloque 7 · grep"));
+hu(3, "Permisos solo para el propietario (leer, escribir y entrar) en la carpeta Prueba: `chmod @@ Prueba`", ["700"],
+  "7 = rwx para el dueño; 0 para grupo y otros.", LI("Bloque 7 · Ejercicios"));
+hu(3, "Listar los archivos de /etc en formato largo del más antiguo al más reciente: `ls @@ /etc`", [["-ltr", "-lrt", "-l -t -r"]],
+  "`-t` ordena por fecha (más reciente primero) y `-r` invierte el orden.", LI("Bloque 5 · Ejercicios"));
+hu(3, "Listar lo de /dev que empieza por tty y acaba en 3: `ls /dev/@@`", ["tty*3"],
+  "El `*` puede ser cero o más caracteres entre «tty» y «3».", LI("Bloque 4 · Comodines"));
+
+/* ---------------------------- 4 · PROGRAMACIÓN BÁSICA CON PYTHON ---------------------------- */
+bloque("python");
+const PY = t => "Python · " + t;
+// ---- Baja
+mc(1, "¿Cuál de estos valores es de tipo `float`?",
+  ["`3.5`", "`\"3.5\"`", "`3`", "`True`"],
+  "`\"3.5\"` es un str (va entre comillas), `3` es int y `True` es bool.", PY("Bloque 2 · Tipos de datos"));
+mc(1, "¿Qué regla de nombres de variables es correcta?",
+  ["Pueden contener letras, números y guiones bajos", "Pueden empezar por número", "Pueden contener espacios", "Se pueden usar palabras reservadas como `if`"],
+  "Convención en Python: snake_case (minúsculas con guiones bajos). Tampoco conviene llamar `print` a una variable: la pisas.", PY("Bloque 2 · Reglas para nombrar variables"));
+mc(1, "Con `frase = \"Hola Mundo\"`, ¿cuánto vale `len(frase)`?",
+  ["10", "9", "8", "11"],
+  "len cuenta también el espacio: 4 + 1 + 5 = 10.", PY("Bloque 3 · Strings"));
+mc(1, "Con `lenguaje = \"Python\"`, ¿qué muestra `print(lenguaje[-1])`?",
+  ["`n`", "`P`", "Error", "`Python`"],
+  "Los índices negativos cuentan desde el final: -1 es el último.", PY("Bloque 3 · Strings"));
+mc(1, "Con `frutas = [\"manzana\", \"pera\"]`, ¿qué muestra `print(frutas[1])`?",
+  ["`pera`", "`manzana`", "`[\"pera\"]`", "Error"],
+  "Los índices empiezan en 0: frutas[0] es manzana y frutas[1] es pera.", PY("Bloque 4 · Listas"));
+mc(1, "Una tupla es…",
+  ["Ordenada e inmutable", "No ordenada e inmutable", "Ordenada y modificable", "No ordenada y modificable"],
+  "Por eso `datos[0] = \"Ana\"` da TypeError: 'tuple' object does not support item assignment.", PY("Bloque 4 · Tuplas"));
+mc(1, "¿Qué palabra clave define una función?",
+  ["`def`", "`function`", "`func`", "`define`"],
+  "`def nombre(parametros):` y el cuerpo con sangría.", PY("Bloque 8 · Funciones"));
+mc(1, "¿Qué bucle repite mientras se cumple una condición?",
+  ["`while`", "`for`", "`if`", "`def`"],
+  "`for` recorre una secuencia; `while` repite mientras la condición sea True (cambia algo dentro o no acaba nunca).", PY("Bloque 7 · Bucles"));
+vf(1, "`=` asigna un valor y `==` compara dos valores.", true,
+  "Confundirlos es el error más típico al empezar.", PY("Bloque 5 · Operadores"));
+vf(1, "`input()` devuelve un número si el usuario escribe un número.", false,
+  "`input()` siempre devuelve un str. Hay que convertirlo con `int()` o `float()`.", PY("Bloque 10 · input()"));
+hu(1, "Mostrar un texto por consola: `@@(\"Hola Mundo\")`", ["print"],
+  "print es una función: recibe el argumento entre paréntesis y lo escribe en la consola.", PY("Bloque 1 · Hola Mundo"));
+hu(1, "Las líneas que Python no ejecuta (comentarios) empiezan por el símbolo @@.", ["#"],
+  "Sirven para explicar el código; no cambian la salida.", PY("Bloque 1 · Comentarios"));
+hu(1, "Ver el tipo de un valor: `print(@@(3.5))` → `<class 'float'>`", ["type"],
+  "`type(\"Sofía\")` → `<class 'str'>`.", PY("Bloque 2 · Tipos de datos"));
+hu(1, "Añadir un elemento al final de una lista: `frutas.@@(\"naranja\")`", ["append"],
+  "`insert(1, x)` lo pone en una posición concreta.", PY("Bloque 4 · Listas"));
+hu(1, "f-string: `print(@@\"Hola, me llamo {nombre}\")`", ["f"],
+  "Con una f delante metes variables entre llaves. Funciona con cualquier tipo, sin convertir a str.", PY("Bloque 2 · f-strings"));
+hu(1, "Los dos valores booleanos de Python son @@ y @@ (con mayúscula inicial).", [["True"], ["False"]],
+  "`true` en minúscula da NameError.", PY("Bloque 2 · Tipos de datos"));
+
+// ---- Media
+mc(2, "¿Qué está mal en `nombre = \"Sofía\"` / `print(nombre.upper)`?",
+  ["Faltan los paréntesis para ejecutar el método: `nombre.upper()`", "`upper` no existe", "Las strings no se imprimen", "Debería ser `.UPPER()`"],
+  "Sin paréntesis obtienes el método en sí (algo como `<built-in method upper…>`), no lo ejecutas.", PY("Bloque 3 · Strings"));
+mc(2, "Con `frutas = [\"manzana\", \"pera\", \"plátano\"]`, ¿qué elimina `\"pera\"`?",
+  ["`frutas.pop(1)`", "`frutas.remove(1)`", "`del frutas[\"pera\"]`", "`frutas.delete(\"pera\")`"],
+  "`pop` elimina por POSICIÓN; `remove` por VALOR (`frutas.remove(\"pera\")` también valdría). `remove(1)` busca el valor 1.", PY("Bloque 4 · Listas"));
+mc(2, "¿Qué está mal en `persona = {nombre: \"Sofía\", \"edad\": 26}`?",
+  ["La clave `nombre` debería ir entre comillas", "Está mal cerrado", "`edad` no es válida", "Las claves deben ser números"],
+  "Sin comillas, Python busca una variable llamada nombre (NameError).", PY("Bloque 4 · Diccionarios"));
+mc(2, "¿Qué devuelve `5 >= 5 and \"a\" in \"manzana\"`?",
+  ["`True`", "`False`", "Error", "`None`"],
+  "5 >= 5 es True y \"a\" está en \"manzana\": True and True = True.", PY("Bloque 5 · Operadores"));
+mc(2, "¿Qué crea `vacio = {}`?",
+  ["Un diccionario vacío", "Un set vacío", "Una tupla vacía", "Error"],
+  "Para un set vacío hay que escribir `set()`.", PY("Bloque 4 · Sets"));
+mc(2, "Con `colores = [\"rojo\", \"verde\", \"azul\"]`, ¿qué código imprime cada color?",
+  ["`for color in colores: print(color)`", "`for i in colores: print(colores[i])`", "`while color in colores: print(color)`", "`for color: print(color)`"],
+  "En la segunda, `i` vale \"rojo\" y `colores[\"rojo\"]` da TypeError.", PY("Bloque 7 · for"));
+mc(2, "¿Qué hace `return` en una función?",
+  ["Finaliza la función y devuelve un valor a quien la llamó", "Muestra un valor sin detener la función", "Declara una variable local", "Define los parámetros"],
+  "`print` solo muestra en pantalla; `return` devuelve el valor para usarlo después.", PY("Bloque 8 · Funciones"));
+mc(2, "¿Cuál define bien `sum_lambda`?",
+  ["`sum_lambda = lambda x, y: x + y`", "`lambda x, y = x + y`", "`sum_lambda(x, y): x + y`", "`def sum_lambda = x + y`"],
+  "`lambda argumentos: expresión`. Solo puede tener una expresión, sin varias líneas.", PY("Bloque 8 · Funciones lambda"));
+mc(2, "¿Cuándo es más apropiado usar el debugger en lugar de `print()`?",
+  ["Cuando no hay error pero el resultado no es el esperado y necesitas ver el flujo paso a paso", "Cuando hay un error de sintaxis", "Para ver el valor final de una variable", "Para no escribir comentarios"],
+  "Breakpoint (clic junto al número de línea) + F5. F10 Step Over, F11 Step Into.", PY("Bloque 9 · Debugging"));
+mc(2, "¿Qué muestra este código?\n```\nfor num in [1, 5, 8, 12, 15]:\n    if num == 12:\n        break\n    print(num)\n```",
+  ["1, 5 y 8", "1, 5, 8 y 12", "1, 5, 8, 12 y 15", "Solo 12"],
+  "`break` sale del bucle por completo al llegar a 12, antes del print.", PY("Bloque 10 · continue y break"));
+vf(2, "`7 // 2` vale 3 y `7 % 2` vale 1.", true,
+  "`//` es la división entera y `%` el resto. `7 / 2` = 3.5 y `2 ** 3` = 8.", PY("Bloque 5 · Operadores"));
+vf(2, "`print(\"Tengo \" + 26 + \" años\")` funciona sin problemas.", false,
+  "No se puede sumar str con int (TypeError). Hay que hacer `str(26)` o usar un f-string.", PY("Bloque 2 · f-strings"));
+vf(2, "En un `if / elif / else` se ejecutan todos los bloques cuya condición sea True.", false,
+  "Solo se ejecuta el PRIMERO que se cumple; el resto se salta.", PY("Bloque 6 · Condicionales"));
+hu(2, "Mayúsculas de un texto: `nombre.@@()`", ["upper"],
+  "Minúsculas: `lower()`. Quitar espacios de los extremos: `strip()`.", PY("Bloque 3 · Strings"));
+hu(2, "Obtener un valor de un diccionario sin error si la clave no existe: `persona.@@(\"nombre\")`", ["get"],
+  "Con `[]` y una clave inexistente da KeyError; con `get` devuelve None.", PY("Bloque 4 · Diccionarios"));
+hu(2, "Quitar duplicados de una lista convirtiéndola en conjunto: `@@([1, 2, 2, 3, 3])` → `{1, 2, 3}`", ["set"],
+  "Útil para contar correos distintos: `len(set(correos))`.", PY("Bloque 4 · Sets"));
+hu(2, "Completa el condicional:\n```\nif edad >= 18:\n    print(\"Mayor de edad\")\n@@ hijo_del_jefe:\n    print(\"Pasa, eres el hijo del jefe\")\n@@:\n    print(\"Menor de edad\")\n```", ["elif", "else"],
+  "Los `:` al final son obligatorios y la sangría (4 espacios) marca cada bloque.", PY("Bloque 6 · Condicionales"));
+hu(2, "Generar los números 7, 8, 9, 10 y 11: `@@(7, 12)`", ["range"],
+  "El final no se incluye: `range(5)` → 0..4.", PY("Bloque 7 · for"));
+hu(2, "Saltar el resto de esta vuelta y pasar a la siguiente: `@@`. Salir del bucle por completo: `@@`.", ["continue", "break"],
+  "Ejemplo de clase: saltar los números pares con continue; parar al encontrar el 12 con break.", PY("Bloque 10 · continue y break"));
+hu(2, "Parámetro con valor por defecto: `def greet(name, greeting@@\"Hello\"):`", ["="],
+  "`greet(\"Sofía\")` → Hello Sofía; `greet(\"Sofía\", \"Hola\")` → Hola Sofía.", PY("Bloque 8 · Valor por defecto"));
+hu(2, "Guardar las dependencias del proyecto: `pip @@ > requirements.txt`", ["freeze"],
+  "Se instalan en otro ordenador con `pip install -r requirements.txt`.", PY("Bloque 11 · pip"));
+
+// ---- Alta
+mc(3, "¿Qué muestran `round(2.5)` y `round(3.5)`?",
+  ["2 y 4 (redondeo del banquero: al par más cercano)", "3 y 4", "2 y 3", "3 y 3"],
+  "Python redondea los .5 al par más cercano. Y `int(3.9)` = 3: int trunca, no redondea.", PY("Bloque 10 · Conversión de tipos y round"));
+mc(3, "¿Qué muestra este código?\n```\ndef greet(name, greeting=\"Hello\"):\n    if not name:\n        return greeting\n    return f\"{greeting} {name}\"\n\nprint(greet(\"\"))\n```",
+  ["`Hello`", "`Hello `", "Error", "`None`"],
+  "Un texto vacío cuenta como False, así que `not name` es True y devuelve solo el saludo.", PY("Bloque 8 · Parámetros con valor por defecto"));
+mc(3, "Lees el traceback de abajo arriba. La última línea es `KeyError: 'apellido'`. ¿Qué ha pasado?",
+  ["Se ha intentado acceder a la clave 'apellido' en un diccionario que no la tiene", "Falta importar el módulo apellido", "Se ha dividido entre cero", "Un string no se puede sumar con un número"],
+  "En el ejemplo de clase, el primer usuario `{\"nombre\": \"Sofía\"}` no tiene apellido. Se arregla con `usuario.get(\"apellido\", \"\")` o comprobando la clave.", PY("Bloque 9 · Leer un error"));
+mc(3, "¿Qué muestra `int(\"3.14\")`?",
+  ["ValueError", "3", "3.14", "4"],
+  "int() no acepta un texto con decimales. Habría que hacer `int(float(\"3.14\"))` → 3.", PY("Bloque 10 · Conversión de tipos"));
+mc(3, "¿Cuándo se ejecuta el bloque `finally`?",
+  ["Siempre, haya error o no", "Solo si hay error", "Solo si no hay error", "Solo si el except no captura el error"],
+  "Sirve para cerrar archivos o conexiones. Mejor capturar el error concreto (ValueError, ZeroDivisionError…) que un `except:` vacío.", PY("Bloque 10 · try / except / finally"));
+mc(3, "¿Qué valor tiene `saldo` al final?\n```\nsaldo = 100\nsaldo += 50\nsaldo -= 30\nsaldo *= 2\nsaldo %= 7\n```",
+  ["2", "240", "34", "0"],
+  "100 + 50 = 150; −30 = 120; ×2 = 240; 240 % 7 = 2 (7 × 34 = 238).", PY("Bloque 5 · Ejercicios"));
+mc(3, "¿Qué necesita pytest para encontrar y ejecutar un test?",
+  ["Un archivo `test_*.py` con funciones que empiecen por `test` y usen `assert`", "Un archivo llamado `tests.txt`", "Funciones con el decorador `@test`", "Que el archivo se llame `main.py`"],
+  "Se lanza con `pytest` en la carpeta del proyecto. `assert` comprueba que algo es cierto.", PY("Bloque 11 · Tests con pytest"));
+mc(3, "Con `from modulos import matematicas`, ¿cómo llamas a la función `sumar` del módulo?",
+  ["`matematicas.sumar(2, 3)`", "`sumar(2, 3)`", "`modulos.sumar(2, 3)`", "`import sumar`"],
+  "Con `from matematicas import sumar` podrías llamar directamente a `sumar()`. Con `import pandas as pd` usas un alias.", PY("Bloque 11 · Módulos"));
+mc(3, "¿Qué ordena `sorted(productos, key=lambda p: p[\"precio\"], reverse=True)`?",
+  ["La lista de diccionarios por precio de mayor a menor", "Por nombre alfabético", "Solo los precios", "Modifica `productos` en el sitio"],
+  "`sorted` devuelve una lista nueva; `key` dice por qué ordenar. Es el uso típico de las lambdas.", PY("Bloque 8 · Funciones lambda"));
+vf(3, "`round(2.675, 2)` da 2.68.", false,
+  "Da 2.67: 2.675 no se puede representar exacto en binario (en realidad es 2.67499999…). Por eso para dinero se usa NUMERIC en SQL.", PY("Bloque 10 · Ejercicios"));
+vf(3, "Las anotaciones de tipo (`edad: int = 26`) las comprueba Python al ejecutar y dan error si no coinciden.", false,
+  "Son opcionales y Python no las comprueba al ejecutar; documentan el código y ayudan al editor.", PY("Bloque 2 · Variables"));
+vf(3, "Una lambda puede tener varias líneas y sentencias como un `for`.", false,
+  "Solo puede tener una única expresión simple.", PY("Bloque 8 · Funciones lambda"));
+hu(3, "Capturar la división entre cero:\n```\ntry:\n    resultado = 10 / 0\n@@ ZeroDivisionError:\n    print(\"No se puede dividir entre cero\")\n@@:\n    print(\"Proceso finalizado\")\n```", ["except", "finally"],
+  "finally se ejecuta siempre.", PY("Bloque 10 · try / except / finally"));
+hu(3, "Define la función y devuelve el resultado:\n```\n@@ sumar(a, b):\n    \"\"\"Suma dos números.\"\"\"\n    @@ a + b\n```", ["def", "return"],
+  "El docstring va con triples comillas justo debajo del def.", PY("Bloque 8 · Qué es una función"));
+hu(3, "Comprobar en un test que la función hace lo esperado: `@@ precio_final(100, 20) == 80`", ["assert"],
+  "Si la condición es False, pytest marca el test como fallido y muestra los valores.", PY("Bloque 11 · Tests con pytest"));
+hu(3, "Comprobar en un test que se lanza un error: `with pytest.@@(ValueError):`", ["raises"],
+  "Lo pide el ejercicio integrador para vender con una cantidad inválida.", PY("Ejercicio integrador · Gestor de inventario"));
+hu(3, "`int(7.9)` vale @@ y `round(6.5)` vale @@.", ["7", "6"],
+  "int trunca; round lleva los .5 al par más cercano.", PY("Bloque 10 · Ejercicios"));
+hu(3, "Importar con alias: `import pandas @@ pd`", ["as"],
+  "Las tres formas: `import saludos`, `from saludos import saludar`, `import pandas as pd`.", PY("Bloque 11 · Módulos"));
+hu(3, "Recorrer un diccionario anidado: con `persona = {\"contacto\": {\"email\": \"a@gmail.com\"}}`, el email es `persona[\"@@\"][\"@@\"]`.", ["contacto", "email"],
+  "Los accesos se encadenan de fuera hacia dentro.", PY("Bloque 4 · Diccionarios"));
+
+/* ---------------------------- 5 · DOCKER ---------------------------- */
+bloque("docker");
+const DK = t => "Docker · " + t;
+// ---- Baja
+mc(1, "¿Cuál es la diferencia principal entre una máquina virtual y un contenedor?",
+  ["La VM trae su propio SO con su kernel; el contenedor usa el kernel de tu ordenador", "El contenedor trae su propio kernel, más ligero", "La VM se ejecuta en la nube y el contenedor en local", "El contenedor conserva sus datos al eliminarlo y la VM no"],
+  "Por eso la VM pesa gigabytes y tarda minutos, y el contenedor pesa megabytes y arranca en segundos.", DK("Bloque 1 · VM y contenedores"));
+mc(1, "Orden correcto del flujo de trabajo en Docker:",
+  ["Dockerfile → imagen → contenedor", "Imagen → contenedor → Dockerfile", "Contenedor → Dockerfile → imagen", "Dockerfile → contenedor → imagen"],
+  "Dockerfile (la receta) → `docker build` → imagen (el plato congelado) → `docker run` → contenedor (el plato servido).", DK("Bloque 2 · Los tres conceptos"));
+mc(1, "En `docker build -t mi-app .`, ¿qué indica el punto?",
+  ["Que use el Dockerfile y los archivos de la carpeta actual", "La versión de la imagen", "Que construya todas las imágenes", "El nombre del contenedor"],
+  "Si falta, sale «docker build requires 1 argument».", DK("Bloque 2 · Construir y ejecutar"));
+mc(1, "¿Qué comando muestra TODOS los contenedores, también los detenidos?",
+  ["`docker ps -a`", "`docker ps`", "`docker images`", "`docker logs`"],
+  "`docker ps` solo muestra los que están en marcha.", DK("Bloque 2 · Construir y ejecutar"));
+mc(1, "Tú tienes Python 3.9 y tu compañera 3.12; con Docker el programa funciona en los dos. ¿Por qué?",
+  ["Se ejecuta con el Python de la imagen, el mismo para los dos", "Docker actualiza tu Python", "Docker adapta el código", "Docker lo ejecuta en un servidor"],
+  "Con Docker compartes el entorno, no solo el código.", DK("Bloque 1 · «En mi ordenador funciona…»"));
+mc(1, "¿Qué es Docker Hub?",
+  ["El registro de imágenes: es a las imágenes lo que GitHub al código", "Un editor de Dockerfiles", "Un servidor web", "El nombre de la VM de Docker Desktop"],
+  "Las imágenes se nombran `nombre:etiqueta` (`python:3.11-slim`). Sin etiqueta se usa `latest`.", DK("Bloque 2 · Docker Hub"));
+vf(1, "Si creas un archivo en un contenedor, aparece en los demás contenedores creados desde la misma imagen.", false,
+  "Cada contenedor tiene su propio estado. El archivo no aparece ni en los otros ni en la imagen.", DK("Bloque 2 · Los tres conceptos"));
+vf(1, "Un contenedor vive mientras vive su programa: cuando `main.py` termina, el contenedor se detiene.", true,
+  "Queda en `Exited (0)` y solo aparece en `docker ps -a`.", DK("Bloque 2 · Construir y ejecutar"));
+vf(1, "En un `compose.yaml` puede haber varios servicios.", true,
+  "Cada servicio es un contenedor (por ejemplo `postgres` y `pgadmin`).", DK("Bloque 10 · Ronda rápida"));
+hui(1, "La primera instrucción de un Dockerfile, la imagen base: `@@ python:3.11-slim`", ["FROM"],
+  "Siempre lo primero. `CMD` siempre al final.", DK("Bloque 2 · El primer Dockerfile"));
+hui(1, "Carpeta de trabajo dentro de la imagen: `@@ /app`", ["WORKDIR"],
+  "Después `COPY . .` copia tu carpeta a /app.", DK("Bloque 2 · El primer Dockerfile"));
+hui(1, "Lo que se ejecuta al arrancar el contenedor: `@@ [\"python\", \"main.py\"]`", ["CMD"],
+  "Solo cuenta el último CMD del Dockerfile.", DK("Bloque 2 · El primer Dockerfile"));
+hu(1, "Construir la imagen con nombre: `docker build @@ mi-app .`", ["-t"],
+  "`-t` = tag (nombre de la imagen).", DK("Bloque 2 · Construir y ejecutar"));
+hu(1, "Eliminar un contenedor: `docker @@ mi-contenedor`. Eliminar una imagen: `docker @@ mi-app`.", ["rm", "rmi"],
+  "Para ver las imágenes: `docker images`.", DK("Bloque 2 · Construir y ejecutar"));
+hu(1, "Levantar los servicios del compose en segundo plano: `docker compose up @@`", ["-d"],
+  "Sin `-d` ves la salida de cada servicio con el prefijo `servicio-1 |`.", DK("Bloque 9 · Comandos de Compose"));
+hu(1, "Ver lo que escribió un contenedor, incluido el error de Python: `docker @@ mi-crash`", ["logs"],
+  "Junto con `docker ps -a` (estado) son los comandos para inspeccionar errores.", DK("Bloque 8 · Inspeccionar errores"));
+
+// ---- Media
+mc(2, "¿Cuándo se ejecuta `RUN pip install -r requirements.txt`?",
+  ["Al construir la imagen (`docker build`)", "Cada vez que arranca un contenedor", "Con `docker pull`", "Solo con `docker exec`"],
+  "RUN prepara el entorno al construir (cocinar antes de congelar). CMD pone en marcha la app al arrancar (servir en la mesa).", DK("Bloque 3 · RUN no es CMD"));
+mc(2, "Añades una librería a `requirements.txt`. ¿Qué haces para tenerla en el contenedor?",
+  ["Reconstruir la imagen con `docker build`", "Nada", "Reiniciar Docker Desktop", "`docker rm`"],
+  "Las dependencias se instalan al construir. Con Compose y `build: .` sería `docker compose up --build`.", DK("Bloque 3 · Ejercicios"));
+mc(2, "¿Por qué se copia `requirements.txt` ANTES que el resto del código?",
+  ["Para aprovechar la caché de capas: cambiar `main.py` no vuelve a instalar las librerías", "Porque Docker lo exige", "Para que la imagen ocupe menos", "Para que pip vaya más rápido en internet"],
+  "Docker reutiliza cada capa si ni el paso ni lo anterior han cambiado. Tu código cambia cada cinco minutos; tus dependencias, casi nunca.", DK("Bloque 3 · La caché de capas"));
+mc(2, "Arrancaste con `-v .:/app`, cambias `main.py` y guardas. ¿Qué haces para ver el resultado nuevo?",
+  ["Volver a lanzar el mismo `docker run`, sin reconstruir", "`docker build` otra vez", "Borrar la imagen", "Reiniciar el ordenador"],
+  "Un bind mount conecta tu carpeta con la del contenedor: es la misma carpeta, no una copia.", DK("Bloque 4 · Bind mounts"));
+mc(2, "Imagen con `ENTRYPOINT [\"echo\", \"Hola\"]` y `CMD [\"mundo\"]`. ¿Qué imprime `docker run saludo clase`?",
+  ["`Hola clase`", "`Hola mundo`", "`clase`", "`Hola mundo clase`"],
+  "Lo que escribes tras la imagen sustituye al CMD y se AÑADE al ENTRYPOINT.", DK("Bloque 5 · ENTRYPOINT y CMD"));
+mc(2, "Escribes `exit` dentro de `mi-linux`. ¿Qué le pasa al contenedor?",
+  ["Se detiene (su proceso, la terminal, terminó)", "Sigue en segundo plano", "Se elimina junto con la imagen", "Se reinicia solo"],
+  "Sigue en `docker ps -a`. Vuelves a entrar con `docker start -ai mi-linux` y lo instalado sigue ahí.", DK("Bloque 6 · Ciclo de vida"));
+mc(2, "Eliminas `mi-linux` (donde instalaste git) y creas otro desde `ubuntu`. ¿Sigue git?",
+  ["No, sale limpio desde la imagen", "Sí, se guardó en la imagen", "Sí, si usas el mismo nombre", "Solo con `-it`"],
+  "`docker run` siempre crea un contenedor nuevo desde la imagen. Para conservar el entorno, ponlo en un Dockerfile: `RUN apt update && apt install -y git`.", DK("Bloque 6 · Ciclo de vida"));
+mc(2, "En `http://localhost:8080`, ¿qué indica el 8080?",
+  ["El puerto de tu ordenador al que va la petición", "El puerto dentro del contenedor siempre", "La versión de Nginx", "El número de contenedores"],
+  "Con `-p 8080:80` lo que llega al 8080 de tu ordenador va al 80 del contenedor.", DK("Bloque 7 · Servidores web y puertos"));
+mc(2, "¿Qué hace `EXPOSE 80` en un Dockerfile?",
+  ["Documenta el puerto, pero NO lo publica", "Publica el puerto 80 en tu ordenador", "Abre el firewall", "Arranca Nginx"],
+  "Para publicarlo hace falta `-p 8080:80` en el `docker run` (o `ports:` en Compose).", DK("Bloque 7 · Nuestra primera web con Nginx"));
+mc(2, "¿Qué es un «servicio» en un `compose.yaml`?",
+  ["Cada contenedor que Compose crea y configura", "Una imagen de Docker Hub", "Un volumen", "Una red privada"],
+  "`services:` es la lista de contenedores. Compose los crea, configura y arranca con un comando.", DK("Bloque 9 · Docker Compose"));
+mc(2, "Haces `docker compose stop`. ¿Qué ves en `docker ps -a`?",
+  ["Los contenedores detenidos, pero no eliminados", "Nada: se han borrado", "Los contenedores en marcha", "Solo los volúmenes"],
+  "`stop` detiene sin eliminar; `down` detiene y elimina contenedores y red.", DK("Bloque 9 · Comandos"));
+vf(2, "Si cambio el código, la imagen se actualiza sola.", false,
+  "`COPY` metió el código en la imagen cuando la construiste. Hasta que no reconstruyas, se ejecuta la versión antigua (salvo con bind mount).", DK("Bloque 10 · Ronda rápida"));
+vf(2, "`docker compose down` borra los datos de los volúmenes.", false,
+  "`down` elimina contenedores y red; los volúmenes se quedan. `down -v` sí los borra.", DK("Bloque 10 · Volúmenes"));
+vf(2, "`docker exec -it mi-linux bash` abre otra terminal en un contenedor en marcha, y al salir el contenedor no se detiene.", true,
+  "A diferencia de `docker start -ai`, que te conecta al proceso principal.", DK("Bloque 6 · Estados y comandos"));
+hu(2, "Ordena el Dockerfile para aprovechar la caché:\n```\nFROM python:3.11-slim\nWORKDIR /app\nCOPY @@ ./\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"pytest\"]\n```", ["requirements.txt"],
+  "Primero solo las dependencias, después el resto del código.", DK("Bloque 3 · Dockerfile con dependencias"));
+hu(2, "Ejecutar sin reconstruir montando tu carpeta: `docker run @@ .:/app mi-app`", ["-v"],
+  "`-v TU_CARPETA:CARPETA_DEL_CONTENEDOR`.", DK("Bloque 4 · Bind mounts"));
+hu(2, "Borrar el contenedor automáticamente al terminar: `docker run @@ mi-app`", ["--rm"],
+  "Muy útil en pruebas para no acumular contenedores parados.", DK("Bloque 4 · Bind mounts"));
+hu(2, "Servidor Nginx en segundo plano en el puerto 8080: `docker run @@ -p @@:80 --name web-docker mi-web`", ["-d", "8080"],
+  "`-p TU_ORDENADOR:CONTENEDOR`, mismo orden que `-v`.", DK("Bloque 7 · Nuestra primera web"));
+hu(2, "Crear un Ubuntu y entrar con una terminal interactiva: `docker run @@ --name mi-linux ubuntu`", [["-it", "-ti"]],
+  "`-i` interactivo, `-t` con terminal.", DK("Bloque 6 · Un Ubuntu en diez segundos"));
+hu(2, "Reconstruir las imágenes antes de arrancar (con `build: .`): `docker compose up @@`", ["--build"],
+  "Tras cambiar código o requirements.", DK("Bloque 9 · Comandos"));
+hu(2, "En un compose, usar el Dockerfile de la carpeta en vez de una imagen: `@@: .`", ["build"],
+  "Con `image: python:3.11-slim` no hay Dockerfile; habría que instalar al arrancar en el `command`.", DK("Bloque 9 · Compose con dependencias"));
+hui(2, "Un ejecutable fijo al que se añaden los argumentos: `@@ [\"python\", \"main.py\"]` y por defecto `CMD [\"mundo\"]`.", ["ENTRYPOINT"],
+  "`docker run saludo Sofia` → `python main.py Sofia`.", DK("Bloque 5 · ENTRYPOINT y CMD"));
+
+// ---- Alta
+mc(3, "Sustituyes ENTRYPOINT + CMD por `CMD [\"python\", \"main.py\", \"mundo\"]` y ejecutas `docker run saludo Sofia`. ¿Qué pasa?",
+  ["Falla: Sofia sustituye TODO el CMD y Docker intenta ejecutar un programa llamado Sofia", "Imprime Hola, Sofia", "Imprime Hola, mundo", "Imprime Hola, mundo Sofia"],
+  "Sin ENTRYPOINT, lo que escribes tras la imagen sustituye por completo al CMD. Sin tocar el Dockerfile: `docker run saludo python main.py Sofia`.", DK("Bloque 5 · Práctica 3"));
+mc(3, "Arrancas `web3` con `-p 8081:80` cuando `web1` ya usa `-p 8081:80`. ¿Qué pasa?",
+  ["Error «port is already allocated»: un puerto de tu ordenador solo lo puede usar un programa a la vez", "Funciona: Docker cambia el puerto solo", "web1 se detiene", "Las dos webs comparten el puerto"],
+  "Solución: otro puerto (`-p 8083:80`) o eliminar el que lo usa.", DK("Bloque 7 · Reto"));
+mc(3, "¿Cuál de estas opciones monta un VOLUMEN y no un bind mount?",
+  ["`-v postgres_data:/var/lib/postgresql/data`", "`-v .:/app`", "`-v ./datos:/app/datos`", "`-v /home/ana/datos:/datos`"],
+  "Si empieza por `.` o `/` es una carpeta tuya (bind mount). Si es solo un nombre, es un volumen que gestiona Docker.", DK("Bloque 10 · Volúmenes"));
+mc(3, "Compose con `image: python:3.11-slim` y `command: [\"pytest\"]` dice que no encuentra pytest. ¿Qué falta?",
+  ["Instalarlo: o `build: .` con un Dockerfile que haga `RUN pip install`, o `sh -c \"pip install -r requirements.txt && pytest\"` en el command", "Publicar el puerto 5432", "Un volumen con nombre", "`docker compose down -v`"],
+  "La imagen de Python trae Python, pero no pytest ni pandas.", DK("Bloque 9 · Compose con dependencias"));
+mc(3, "Registras PostgreSQL en pgAdmin (los dos en el mismo compose). ¿Qué pones como host?",
+  ["`postgres` (el nombre del servicio)", "`localhost`", "`127.0.0.1`", "`5432`"],
+  "Dentro de Compose un servicio encuentra a otro por su nombre. Para pgAdmin, `localhost` es su propio contenedor.", DK("Bloque 10 · PostgreSQL + pgAdmin"));
+mc(3, "¿Dónde van las contraseñas de PostgreSQL en un proyecto con Compose y qué se sube a Git?",
+  ["En `.env` (en el `.gitignore`); a Git se sube la plantilla `.env.example`", "En `compose.yaml`, que se sube a Git", "En el Dockerfile", "En `requirements.txt`"],
+  "Compose lee `.env` automáticamente: `POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}` o `env_file: .env`.", DK("Bloque 10 · El archivo .env"));
+mc(3, "Haces `down` y vuelves a levantar PostgreSQL con un volumen `postgres_data`. ¿Y si haces `down -v`?",
+  ["Con `down` los datos siguen; con `down -v` se borra el volumen y la base de datos arranca vacía", "Con los dos se pierden los datos", "Con ninguno se pierden", "Con `down` se pierden y con `down -v` no"],
+  "`docker volume ls` lista los volúmenes.", DK("Bloque 10 · Práctica"));
+mc(3, "Un contenedor arrancado con `-d` no aparece en `docker ps` y en `docker ps -a` sale `Exited (1)`. ¿Qué significa?",
+  ["Que el programa terminó con error; `docker logs` te enseña cuál", "Que terminó bien", "Que sigue en marcha", "Que no se pudo descargar la imagen"],
+  "`Exited (0)` = terminó bien; `Exited (1)` = terminó con error.", DK("Bloque 8 · Inspeccionar errores"));
+mc(3, "Error `can't open file '/app/main.py'`. ¿Causa más probable?",
+  ["Tu código no está en el contenedor: revisa el `COPY` o el bind mount", "Falta publicar un puerto", "La imagen es demasiado grande", "El nombre del contenedor ya existe"],
+  "`ModuleNotFoundError` sería una librería sin instalar y `name is already in use`, un nombre repetido.", DK("Bloque 8 · Errores típicos"));
+mc(3, "En YAML, ¿qué provoca `yaml: line 5: mapping values are not allowed…`?",
+  ["Sangría o dos puntos mal puestos (y nunca tabuladores)", "No estar en la carpeta del compose", "Un puerto ocupado", "Una imagen inexistente"],
+  "«no configuration file provided» es no estar en la carpeta del compose.yaml.", DK("Bloque 10 · Errores típicos de Compose"));
+vf(3, "En Windows y Mac, Docker Desktop crea por debajo una pequeña VM Linux (en Windows, con WSL 2) para tener un kernel Linux.", true,
+  "Por eso hay que abrir Docker Desktop antes de usar Docker; si no, sale «Cannot connect to the Docker daemon».", DK("Bloque 1 · Docker y los contenedores"));
+vf(3, "`-p 8080:8000` significa que el servidor escucha en el 8080 dentro del contenedor.", false,
+  "Es al revés: abres localhost:8080 y llega al 8000 del contenedor (una app Python). El primer número es siempre tu ordenador.", DK("Bloque 7 · Puertos"));
+vf(3, "Instalar al arrancar (`command: sh -c \"pip install … && pytest\"`) instala las librerías una sola vez, igual que `RUN` en el Dockerfile.", false,
+  "Instala en CADA arranque. Conviene para probar algo rápido; para proyectos de verdad, `build: .` con `RUN pip install`.", DK("Bloque 9 · Compose con dependencias"));
+hu(3, "Declarar el volumen de PostgreSQL en el compose:\n```\nservices:\n  postgres:\n    image: postgres:18.6-alpine\n    volumes:\n      - @@:/var/lib/postgresql\n@@:\n  postgres_data:\n```", ["postgres_data", "volumes"],
+  "El bloque `volumes:` final va sin sangría y declara el volumen.", DK("Bloque 10 · Volúmenes"));
+hu(3, "Variable obligatoria de la imagen de PostgreSQL:\n```\nenvironment:\n  @@: postgres\n```", ["POSTGRES_PASSWORD"],
+  "Sin ella el contenedor no arranca.", DK("Bloque 10 · PostgreSQL con Compose"));
+hu(3, "Equivalencias `docker run` → compose: `-w /app` es `@@: /app` y `-p 8080:80` es `@@: - \"8080:80\"`.", ["working_dir", "ports"],
+  "`-v .:/app` → `volumes:`; `-e CLAVE=valor` → `environment:`; lo que va tras la imagen → `command:`.", DK("Bloque 9 · Del docker run al compose.yaml"));
+hu(3, "Abrir un bash en un contenedor que ya está en marcha: `docker @@ -it mi-linux bash`", ["exec"],
+  "Al salir el contenedor sigue en marcha.", DK("Bloque 6 · Estados y comandos"));
+hu(3, "Detener y eliminar un contenedor de una vez: `docker rm @@ mi-crash`", ["-f"],
+  "Útil para reutilizar el nombre después de inspeccionar el error.", DK("Bloque 8 · Inspeccionar errores"));
+hu(3, "pip sin guardar los instaladores para que la imagen ocupe menos: `RUN pip install @@ -r requirements.txt`", ["--no-cache-dir"],
+  "Otra forma de reducir tamaño es usar `python:3.11-slim` (~150 MB) en lugar de `python:3.11` (~1 GB).", DK("Bloque 3 · Dockerfile con dependencias"));
+hu(3, "En `main.py`, el primer argumento que llega desde `docker run saludo Sofia` se lee con `sys.@@[1]`.", ["argv"],
+  "`sys.argv[0]` es el nombre del script.", DK("Bloque 5 · ENTRYPOINT y CMD"));
+
+/* ---------------------------- 6 · GITHUB ACTIONS ---------------------------- */
+bloque("gha");
+const GA = t => "GitHub Actions · " + t;
+// ---- Baja
+mc(1, "¿Qué significan CI y CD?",
+  ["Integración Continua y Despliegue (o entrega) Continuo", "Código Interno y Código Desplegado", "Control de Imágenes y Control de Datos", "Compilación Inmediata y Commit Diario"],
+  "CI: cada cambio se revisa automáticamente (tests, estilo, build). CD: si todo está bien, se publica automáticamente.", GA("Bloque 1 · Qué es"));
+mc(1, "¿En qué carpeta del repositorio tienen que estar los workflows?",
+  ["`.github/workflows/`", "`github/actions/`", "`./workflows/`", "`.git/workflows/`"],
+  "Archivos `.yaml` o `.yml`. Con el punto pegado: `.github` (la diapositiva ponía `./github/...` por error).", GA("Bloque 2 · Componentes"));
+mc(1, "¿Qué es un runner?",
+  ["La máquina (servidor virtual) que ejecuta un job", "El archivo YAML", "Un paso pequeño", "Lo que dispara el workflow"],
+  "Lo proporciona GitHub (Ubuntu, Windows, macOS) o es propio (self-hosted). Se elige con `runs-on`.", GA("Bloque 2 · Componentes"));
+mc(1, "¿Qué evento lanza un workflow a mano con el botón «Run workflow»?",
+  ["`workflow_dispatch`", "`push`", "`schedule`", "`workflow_call`"],
+  "Además es el que admite inputs.", GA("Bloque 4 · Eventos"));
+mc(1, "¿Para qué sirve `actions/checkout`?",
+  ["Para descargar el código del repositorio en el runner, que empieza vacío", "Para hacer commit", "Para instalar Python", "Para cerrar el workflow"],
+  "Sin checkout, `cat datos/lista_peliculas.txt` falla: el archivo no está en la máquina.", GA("Bloque 3 · Steps con nombre y checkout"));
+vf(1, "Dos jobs de un mismo workflow se ejecutan uno detrás de otro por defecto.", false,
+  "Por defecto van en PARALELO. Para encadenarlos hace falta `needs`.", GA("Bloque 2 · Componentes"));
+vf(1, "Dos steps del mismo job comparten los archivos.", true,
+  "Van en orden en el mismo runner. Dos jobs distintos NO comparten archivos (cada uno en su máquina).", GA("Bloque 2 · Componentes"));
+vf(1, "GitHub enmascara los secretos con `***` en los logs.", true,
+  "Se crean en Settings → Secrets and variables → Actions → New repository secret.", GA("Bloque 8 · Secretos"));
+hu(1, "Elegir la máquina del job: `@@: ubuntu-latest`", ["runs-on"],
+  "Runner de Ubuntu proporcionado por GitHub.", GA("Bloque 3 · Lo mínimo"));
+hu(1, "Un step que ejecuta un comando de shell: `- @@: echo \"¡Hola, GitHub Actions!\"`", ["run"],
+  "Para usar una acción ya hecha: `uses:`.", GA("Bloque 3 · Lo mínimo"));
+hu(1, "Un step que usa una acción: `- @@: actions/checkout@v4`", ["uses"],
+  "Hay miles de actions en el Marketplace.", GA("Bloque 3 · Steps con nombre y checkout"));
+hu(1, "El bloque que dice qué eventos disparan el workflow empieza por la clave `@@:`", ["on"],
+  "Ejemplo: `on: workflow_dispatch`.", GA("Bloque 3 · Lo mínimo"));
+hu(1, "Lanzar el workflow con cada subida de commits: `on: @@`", ["push"],
+  "`pull_request` se dispara al abrir o actualizar un PR.", GA("Bloque 4 · Eventos"));
+hu(1, "Hacer que un job espere a otro: `@@: build`", ["needs"],
+  "Si build falla, el que depende de él no se ejecuta.", GA("Bloque 5 · Jobs"));
+hu(1, "Para varias líneas en un `run` se usa el símbolo @@ después de `run:`.", ["|"],
+  "```\nrun: |\n  echo \"Línea 1\"\n  ls -la\n```", GA("Bloque 3 · Steps con nombre y checkout"));
+
+// ---- Media
+mc(2, "¿Qué ejecuta el cron `\"0 9 * * 1\"`?",
+  ["Todos los lunes a las 9:00 UTC", "Todos los días a las 9:01", "El día 9 de cada mes", "Cada 9 minutos los lunes"],
+  "Orden: minuto hora día-del-mes mes día-de-la-semana (0 = domingo, 1 = lunes). El horario es UTC. Herramienta: crontab.guru.", GA("Bloque 4 · Eventos y filtros"));
+mc(2, "¿Qué cron usarías para «cada día a las 7:30»?",
+  ["`\"30 7 * * *\"`", "`\"7 30 * * *\"`", "`\"30 7 1 * *\"`", "`\"* 7 30 * *\"`"],
+  "Primero el minuto (30) y luego la hora (7). «El día 1 de cada mes a medianoche» sería `\"0 0 1 * *\"`.", GA("Bloque 4 · Ejercicios"));
+mc(2, "¿Cuál es un ID de job válido?",
+  ["`build-1`", "`1build`", "`build 1`", "`build.1`"],
+  "Debe empezar por letra o `_` y solo llevar letras, números, `-` y `_`.", GA("Bloque 2 · Componentes"));
+mc(2, "Workflow con `build`, `lint` (sin needs), `test` (`needs: build`) y `deploy` (`needs: [test, lint]`). ¿Qué jobs empiezan a la vez?",
+  ["build y lint", "build y test", "test y deploy", "Los cuatro"],
+  "Después de build va test; deploy espera a test y a lint.", GA("Bloque 5 · Jobs"));
+mc(2, "¿Por qué no puedes usar `inputs.thename` en un workflow que solo se dispara con `push`?",
+  ["Porque los inputs solo existen con `workflow_dispatch` (o `workflow_call`): en un push nadie los rellena", "Porque inputs está prohibido en Ubuntu", "Porque hay que ponerlo en secrets", "Sí se puede, se rellena solo"],
+  "Los inputs se definen con description (obligatoria), required, default y type.", GA("Bloque 6 · Inputs"));
+mc(2, "¿Qué diferencia hay entre un output y un artifact?",
+  ["Output = texto corto (clave=valor) entre steps/jobs; artifact = uno o varios archivos subidos a GitHub", "Son lo mismo", "El output es un archivo y el artifact un texto", "Los artifacts solo existen dentro de un step"],
+  "Output: `echo \"k=v\" >> \"$GITHUB_OUTPUT\"`. Artifact: `actions/upload-artifact` y `actions/download-artifact`.", GA("Bloque 10 · Outputs y artifacts"));
+mc(2, "¿Cuántos jobs genera una matriz con `os: [ubuntu-latest, windows-latest]` y `python-version: [\"3.10\", \"3.11\", \"3.12\"]`?",
+  ["6", "5", "2", "3"],
+  "2 × 3 = 6 jobs, que se ejecutan en paralelo.", GA("Bloque 9 · Matrix strategy"));
+mc(2, "¿Qué hace `fail-fast: false` dentro de `strategy`?",
+  ["Evita que se cancelen los demás jobs de la matriz si uno falla", "Hace que el workflow falle antes", "Desactiva la matriz", "Repite los jobs fallidos"],
+  "Por defecto, si un job de la matriz falla se cancelan los demás.", GA("Bloque 9 · Matrix strategy"));
+vf(2, "`if:` funciona tanto en jobs como en steps.", true,
+  "Funciones útiles: `success()` (por defecto), `failure()` y `always()`.", GA("Bloque 5 · Jobs"));
+vf(2, "Una variable `env` definida a nivel de step tiene prioridad sobre la misma variable a nivel de workflow.", true,
+  "Se puede definir a nivel de workflow, de job o de step: el más concreto gana.", GA("Bloque 8 · Variables de entorno"));
+vf(2, "Un step con solo `name:` (sin `run` ni `uses`) es válido y no hace nada.", false,
+  "GitHub rechaza todo el archivo. `name` es solo la etiqueta y va en el mismo step que el `run` o el `uses`, sin un segundo guion.", GA("Bloque 3 · Steps con nombre y checkout"));
+hu(2, "Filtrar el push por rama y ruta:\n```\non:\n  push:\n    @@: [develop]\n    @@:\n      - \"docs/**\"\n```", ["branches", "paths"],
+  "Solo se activa con un push a develop que cambie archivos de docs/.", GA("Bloque 4 · Eventos y filtros"));
+hu(2, "Leer un input en un step: `run: echo \"Hola, ${{ @@.thename }}\"`", ["inputs"],
+  "Sintaxis de contextos: `${{ <contexto>.<propiedad> }}`.", GA("Bloque 6 · Inputs"));
+hu(2, "Quién lanzó el workflow: `${{ github.@@ }}`", ["actor"],
+  "Otros: `github.repository`, `github.ref`, `github.event_name`, `github.sha`.", GA("Bloque 7 · Contexts"));
+hu(2, "Usar un secreto: `${{ @@.DB_PASSWORD }}`", ["secrets"],
+  "En el log sale como `***`.", GA("Bloque 8 · Secretos"));
+hu(2, "Desplegar solo en la rama main: `if: github.ref == '@@'`", ["refs/heads/main"],
+  "`github.ref` lleva el prefijo `refs/heads/`; `github.ref_name` sería solo `main`.", GA("Bloque 5 · Jobs"));
+hu(2, "Ejecutar un job solo si `test` ha fallado: `if: @@()`", ["failure"],
+  "Para ejecutarlo siempre, `always()`.", GA("Bloque 5 · Ejercicios"));
+hu(2, "Dejar un output para los siguientes steps: `echo \"currenttime=${curTime}\" >> \"$@@\"`", ["GITHUB_OUTPUT"],
+  "Con `>>` se añade al final del archivo sin borrar lo anterior.", GA("Bloque 10 · Outputs"));
+hu(2, "Un input que solo admite unas opciones: `type: @@` con `options: [staging, production]`.", ["choice"],
+  "Tipos: string, boolean, choice, number, environment.", GA("Bloque 6 · Inputs"));
+
+// ---- Alta
+mc(3, "¿Qué dos errores tiene este workflow?\n```\nname: Roto\non: workflow_dispatch\njobs:\n  job1:\n    steps:\n      - name: Saludo\n      - run: echo \"hola\"\n```",
+  ["Falta `runs-on` en el job y el `name` está en un step separado (sin run ni uses)", "Falta `on:` y sobra `name:`", "El ID job1 no es válido y falta checkout", "No tiene errores"],
+  "Corregido: `runs-on: ubuntu-latest` y un solo step `- name: Saludo` con `run: echo \"hola\"` debajo (sin segundo guion).", GA("Bloque 3 · Ejercicios"));
+mc(3, "¿Por qué el job 2 no puede leer directamente un archivo que creó el job 1?",
+  ["Porque cada job se ejecuta en su propio runner (otra máquina); hay que pasarlo como artifact", "Porque los archivos se borran al terminar cada step", "Porque falta checkout", "Sí puede, comparten disco"],
+  "Job 1: `actions/upload-artifact`. Job 2 (con `needs`): `actions/download-artifact` con el mismo `name`.", GA("Bloque 10 · Artifacts"));
+mc(3, "¿Cómo pasa el job `a` un número al job `b`?",
+  ["`a` declara `outputs: numero: ${{ steps.azar.outputs.numero }}` y `b` (con `needs: a`) lee `${{ needs.a.outputs.numero }}`", "Con una variable env global", "Con `secrets.numero`", "Escribiéndolo en un archivo del repositorio"],
+  "El step necesita `id` y escribir `numero=... >> \"$GITHUB_OUTPUT\"`.", GA("Bloque 10 · Outputs"));
+mc(3, "¿Qué diferencia hay entre `${{ env.NOMBRE }}` y `$NOMBRE` dentro de un `run`?",
+  ["`${{ env.NOMBRE }}` lo sustituye GitHub antes de ejecutar; `$NOMBRE` lo lee la shell del runner al ejecutar", "Son exactamente iguales siempre", "`$NOMBRE` no funciona en Ubuntu", "`${{ }}` solo funciona con secretos"],
+  "Las dos dan el mismo valor en un `run`, pero `${{ }}` es una expresión de GitHub (se usa también en `if:` o `with:`).", GA("Bloque 7 · Ejercicios"));
+mc(3, "¿Por qué no basta con poner la contraseña en una variable `env` del YAML?",
+  ["Porque el YAML se sube al repositorio y cualquiera con acceso la vería; además no se enmascara en los logs", "Porque env no admite texto", "Porque env solo existe en Windows", "Sí basta"],
+  "Los datos sensibles van en secrets, que nunca están en el código.", GA("Bloque 8 · Ejercicios"));
+mc(3, "En una acción composite, ¿qué es obligatorio en cada step con `run`?",
+  ["`shell: bash` (o la shell que uses)", "`runs-on`", "`needs`", "`id`"],
+  "Se define en `action.yml` con `runs: using: composite`. Para usarla desde el workflow: `uses: ./.github/actions/saludo` (tras el checkout).", GA("Bloque 11 · Custom actions"));
+mc(3, "¿Qué tipo de acción propia usarías si necesitas un entorno concreto con sus herramientas instaladas?",
+  ["Docker (`runs: using: docker`)", "Composite", "JavaScript", "Matrix"],
+  "Composite agrupa steps repetidos; JavaScript (`node20` con `@actions/core`) para lógica rápida integrada con la API de GitHub.", GA("Bloque 11 · Tres tipos de acciones propias"));
+mc(3, "En un job, ¿cómo levantas un PostgreSQL auxiliar para tus tests?",
+  ["Con `services:` (contenedores de servicio), indicando `image`, `env` y `ports`", "Con `uses: postgres`", "Con `needs: postgres`", "No se puede en GitHub Actions"],
+  "Igual que en Docker Compose. Con `options: --health-cmd pg_isready ...` esperas a que esté listo.", GA("Bloque 11 · Contenedores de servicio"));
+vf(3, "Para usar una acción local (`uses: ./.github/actions/saludo`) hace falta antes `actions/checkout`.", true,
+  "La acción está en el repositorio: sin checkout no existe en el runner.", GA("Bloque 11 · Custom actions"));
+vf(3, "En la equivalencia diagrama → GitHub Actions, cada caja del pipeline (Build, Test, Preview…) es un step.", false,
+  "Cada caja es un JOB. El PR que lo dispara es el event, la máquina el runner, las tareas de cada caja los steps y el diagrama completo el workflow.", GA("Bloque 1 · Del diagrama a GitHub Actions"));
+vf(3, "Un input se puede marcar como obligatorio con `required: true`, y `description` es la única propiedad obligatoria del input.", true,
+  "required, default y type son opcionales.", GA("Bloque 6 · Inputs"));
+hu(3, "Probar en varias versiones de Python:\n```\nstrategy:\n  @@:\n    python-version: [\"3.11\", \"3.12\"]\nsteps:\n  - uses: actions/setup-python@v5\n    with:\n      python-version: ${{ @@.python-version }}\n```", ["matrix", "matrix"],
+  "Las versiones van entre comillas para que YAML no convierta 3.10 en 3.1.", GA("Bloque 9 · Matrix strategy"));
+hu(3, "Subir un archivo como artifact:\n```\n- uses: actions/@@-artifact@v4\n  with:\n    name: mi-informe\n    path: informe.txt\n```", ["upload"],
+  "En el otro job: `actions/download-artifact@v4` con el mismo `name`.", GA("Bloque 10 · Artifacts"));
+hu(3, "Leer el output de un step anterior con id get-time: `${{ @@.get-time.outputs.currenttime }}`", ["steps"],
+  "Entre jobs sería `needs.<job>.outputs.<nombre>`.", GA("Bloque 10 · Outputs"));
+hu(3, "Desplegar solo si el evento es manual: `if: github.@@ == 'workflow_dispatch'`", ["event_name"],
+  "Combinado con `needs: build` para que también dependa de que el build vaya bien.", GA("Bloque 5 · Ejercicios"));
+hu(3, "Declarar una acción composite en `action.yml`:\n```\nruns:\n  @@: composite\n```", ["using"],
+  "Otros valores: `docker` o `node20`.", GA("Bloque 11 · Custom actions"));
+hu(3, "PR hacia main y también a mano:\n```\non:\n  @@:\n    branches: [main]\n  workflow_dispatch:\n```", ["pull_request"],
+  "En `pull_request`, `branches` es la rama de destino del PR.", GA("Bloque 4 · Ejercicios"));
+hu(3, "Sistema operativo del runner: `${{ @@.os }}`", ["runner"],
+  "Contextos: github, inputs, env, secrets, steps, needs, matrix, runner.", GA("Bloque 7 · Contexts"));
+
+/* ---------------------------- 7 · SQL ---------------------------- */
+bloque("sql");
+const SQ = t => "SQL · " + t;
+// ---- Baja
+mc(1, "Quieres borrar solo la publicación con id 8. ¿Qué sentencia usas?",
+  ["`DELETE FROM posts WHERE id = 8;`", "`DELETE FROM posts;`", "`DROP TABLE posts WHERE id = 8;`", "`TRUNCATE TABLE posts WHERE id = 8;`"],
+  "DELETE es DML y admite WHERE. Sin WHERE borraría todas las filas; DROP y TRUNCATE no se pueden filtrar.", SQ("Bloque 4 · DML"));
+mc(1, "Quieres añadir a Nami como usuaria. ¿Qué sentencia es correcta?",
+  ["`INSERT INTO users (first_name, last_name, email) VALUES ('Nami', 'Nami', 'nami@mugiwara.com');`", "`INSERT users (...) ('Nami', ...);`", "`UPDATE users SET first_name = 'Nami' ...;`", "`ADD INTO users VALUES (...);`"],
+  "INSERT INTO tabla (columnas) VALUES (valores). UPDATE modifica filas que ya existen.", SQ("Bloque 4 · DML"));
+mc(1, "¿Qué comandos son DDL?",
+  ["`CREATE`, `ALTER`, `DROP` y `TRUNCATE`", "`INSERT`, `SELECT`, `UPDATE` y `DELETE`", "`WHERE`, `ORDER BY` y `LIMIT`", "`COUNT`, `AVG` y `SUM`"],
+  "DDL (Data Definition Language) define la estructura; DML (Data Manipulation Language) toca la información.", SQ("Bloque 3 · DDL"));
+mc(1, "¿Qué tipo de dato usarías para el precio de un producto?",
+  ["`NUMERIC`", "`FLOAT`", "`TEXT`", "`BOOLEAN`"],
+  "Para dinero, NUMERIC (exacto) y nunca FLOAT: los decimales aproximados acumulan errores de céntimos.", SQ("Bloque 1 · Tipos de datos"));
+mc(1, "Usuarios cuyo email termina en `@mugiwara.com`:",
+  ["`WHERE email LIKE '%@mugiwara.com'`", "`WHERE email = '@mugiwara.com'`", "`WHERE email LIKE '@mugiwara.com%'`", "`WHERE email IN '@mugiwara.com'`"],
+  "En LIKE, `%` es «cualquier cosa»: `'edem%'` empieza por, `'%edem'` termina en, `'%edem%'` contiene.", SQ("Bloque 5 · Filtros"));
+mc(1, "¿Qué guarda una foreign key?",
+  ["La primary key de una fila de otra tabla", "Una copia de la otra tabla", "El número de filas", "La contraseña de la base de datos"],
+  "Apunta con quién se relaciona la fila. La primary key identifica de forma única cada fila de su propia tabla.", SQ("Bloque 7 · Las dos llaves"));
+vf(1, "Para buscar los estudiantes sin email se escribe `WHERE email = NULL`.", false,
+  "Los nulos se buscan con `IS NULL` (o `IS NOT NULL`), nunca con `= NULL`.", SQ("Bloque 5 · Filtros"));
+vf(1, "`BETWEEN 5 AND 9` incluye el 5 y el 9.", true,
+  "BETWEEN es un rango con los extremos incluidos.", SQ("Bloque 5 · Filtros"));
+vf(1, "Una primary key no puede repetirse ni ser NULL.", true,
+  "Identifica cada fila de forma única. `UNIQUE` impide repetidos; `NOT NULL` obliga a rellenar.", SQ("Bloque 3 · CREATE"));
+hu(1, "Todas las columnas de la tabla: `SELECT @@ FROM estudiantes;`", ["*"],
+  "Para columnas concretas: `SELECT nombre, email FROM estudiantes;`.", SQ("Bloque 4 · SELECT"));
+hu(1, "Renombrar una columna en el resultado: `SELECT nombre @@ alumno_nombre FROM estudiantes;`", ["AS"],
+  "Es un alias: solo cambia el nombre en la salida.", SQ("Bloque 4 · SELECT"));
+hu(1, "Ordenar de mayor a menor: `ORDER BY nota_media @@`", ["DESC"],
+  "ASC (ascendente) es el orden por defecto.", SQ("Bloque 5 · Ordenación"));
+hu(1, "Como mucho 5 filas: `SELECT * FROM estudiantes @@ 5;`", ["LIMIT"],
+  "Va siempre al final de la consulta.", SQ("Bloque 5 · Filtros"));
+hu(1, "Valores sin repetir: `SELECT @@ activo FROM estudiantes;`", ["DISTINCT"],
+  "Útil para ver qué géneros distintos hay.", SQ("Bloque 5 · Filtros"));
+hu(1, "Contar las filas de una tabla: `SELECT @@(*) FROM estudiantes;`", ["COUNT"],
+  "Otras agregaciones: AVG, MAX, MIN, SUM.", SQ("Bloque 6 · Funciones de agregación"));
+hu(1, "Modificar una fila: `@@ estudiantes SET activo = FALSE WHERE id = 1;`", ["UPDATE"],
+  "SIEMPRE con WHERE, y mejor por id, que es único.", SQ("Bloque 4 · DML"));
+
+// ---- Media
+mc(2, "¿Qué diferencia hay entre `WHERE` y `HAVING`?",
+  ["WHERE filtra filas antes de agrupar; HAVING filtra grupos después de agrupar (y puede usar agregaciones)", "Son iguales", "HAVING va antes de GROUP BY", "WHERE solo funciona con números"],
+  "Por eso `WHERE COUNT(*) > 2` da error y `HAVING COUNT(*) > 2` funciona.", SQ("Bloque 6 · WHERE vs. HAVING"));
+mc(2, "Usuarios con más de 2 publicaciones:",
+  ["`… GROUP BY user_id HAVING COUNT(*) > 2;`", "`… WHERE COUNT(*) > 2 GROUP BY user_id;`", "`… HAVING COUNT(*) > 2;` sin GROUP BY", "`… GROUP BY COUNT(*) > 2;`"],
+  "Primero se agrupa y después HAVING filtra los grupos.", SQ("Bloque 6 · Ejercicios"));
+mc(2, "¿Cuál es el orden correcto de las cláusulas?",
+  ["SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT", "SELECT … WHERE … FROM … ORDER BY … GROUP BY", "FROM … SELECT … HAVING … WHERE … LIMIT", "SELECT … FROM … GROUP BY … WHERE … LIMIT … ORDER BY"],
+  "Siempre este orden. `… ORDER BY title WHERE user_id = 1` da error de sintaxis.", SQ("Bloque 5 · Ordenación"));
+mc(2, "¿Qué diferencia hay entre `TRUNCATE`, `DROP TABLE` y `DELETE FROM`?",
+  ["TRUNCATE vacía todas las filas (la tabla sigue); DROP elimina la tabla entera; DELETE borra las filas que cumplen el WHERE", "Los tres borran la tabla", "DELETE borra la estructura y DROP solo las filas", "TRUNCATE admite WHERE"],
+  "Solo DELETE se puede filtrar.", SQ("Bloque 3 · ALTER, DROP y TRUNCATE"));
+mc(2, "En una relación 1:N (usuario → publicaciones), ¿dónde va la foreign key?",
+  ["En la tabla del «muchos» (publicaciones)", "En la del «uno» (usuarios)", "En las dos", "En una tabla intermedia"],
+  "N:M necesita tabla intermedia con las dos FK; 1:1 lleva la FK con UNIQUE.", SQ("Bloque 7 · Tipos de relación"));
+mc(2, "Un Pokémon puede tener varios tipos y un tipo lo tienen muchos Pokémon. ¿Cómo se modela?",
+  ["N:M con una tabla intermedia que guarda las dos foreign keys", "1:N con la FK en tipos", "1:1 con UNIQUE", "Una sola tabla con una columna por tipo"],
+  "Si cada Pokémon tuviera un solo tipo sería 1:N con la FK en pokemon.", SQ("Bloque 7 · Ponte a prueba"));
+mc(2, "Sanji (id 4) no ha escrito ninguna publicación. ¿Aparece en el `INNER JOIN` entre users y posts?",
+  ["No: INNER JOIN solo devuelve las filas con coincidencia en las dos tablas", "Sí, con NULL en el título", "Sí, una vez por cada post", "Da error"],
+  "Con LEFT JOIN desde users sí saldría, con los campos de posts a NULL.", SQ("Bloque 9 · JOINs"));
+mc(2, "Solo hay usuarios del 1 al 4. ¿Qué pasa si insertas un post con `user_id = 99`?",
+  ["Error: ese usuario no existe (lo impide la foreign key)", "Se inserta", "Se crea el usuario 99", "Se inserta con user_id NULL"],
+  "`REFERENCES users(id)` = «este valor tiene que existir en users.id».", SQ("Bloque 8 · REFERENCES"));
+mc(2, "En `WHERE id IN (SELECT user_id FROM comments)`, ¿qué devuelve la subconsulta?",
+  ["Una lista de ids de usuario", "El texto de los comentarios", "Cuántos comentarios hay", "Los usuarios que no han comentado"],
+  "Si devuelve UNA lista se usa IN / NOT IN; si devuelve un solo valor, se compara con =, <, >.", SQ("Bloque 10 · Subconsultas"));
+vf(2, "PostgreSQL guarda una base de datos creada con `CREATE DATABASE TiendaOnline;` como `tiendaonline`.", true,
+  "Pasa a minúsculas los nombres sin comillas. Por eso se recomienda snake_case.", SQ("Bloque 2 · Anatomía"));
+vf(2, "`COUNT(*)` y `COUNT(email)` dan siempre el mismo resultado.", false,
+  "`COUNT(*)` cuenta filas; `COUNT(columna)` cuenta los valores NO nulos de esa columna.", SQ("Bloque 6 · Funciones de agregación"));
+vf(2, "La jerarquía de PostgreSQL es: servidor → base de datos → esquema → tabla.", true,
+  "El esquema por defecto es `public`. Una tabla en un esquema concreto: `esquema.tabla`.", SQ("Bloque 2 · Anatomía"));
+hu(2, "Clave autoincremental: `id BIGINT GENERATED ALWAYS AS @@ PRIMARY KEY`", ["IDENTITY"],
+  "PostgreSQL pone 1, 2, 3… sin que lo indiques en el INSERT.", SQ("Bloque 3 · CREATE"));
+hu(2, "Columna obligatoria con valor por defecto: `activo BOOLEAN @@ NULL @@ TRUE`", ["NOT", "DEFAULT"],
+  "Si no se indica otro valor en el INSERT, se usa TRUE.", SQ("Bloque 3 · CREATE"));
+hu(2, "Añadir una columna: `ALTER TABLE estudiantes @@ COLUMN expediente VARCHAR(20);`", ["ADD"],
+  "Otras: `ALTER COLUMN … TYPE`, `RENAME COLUMN … TO`, `DROP COLUMN`.", SQ("Bloque 3 · ALTER"));
+hu(2, "Mostrar «Sin email registrado» cuando el email es NULL: `@@(email, 'Sin email registrado')`", ["COALESCE"],
+  "COALESCE devuelve el primer valor no nulo.", SQ("Bloque 5 · Transformaciones"));
+hu(2, "Concatenar textos en PostgreSQL: `nombre @@ ' - ' @@ email`", ["||", "||"],
+  "Con alias: `AS nombre_y_email`.", SQ("Bloque 5 · Transformaciones"));
+hu(2, "Buscar sin distinguir mayúsculas: `WHERE genero @@ '%comedia%'`", ["ILIKE"],
+  "LIKE sí distingue mayúsculas.", SQ("Bloque 5 · Filtros"));
+hu(2, "Una foreign key en el CREATE: `user_id INTEGER NOT NULL @@ users(id)`", ["REFERENCES"],
+  "Mismo tipo que la PK a la que apunta y nombre por convención: tabla en singular + `_id`.", SQ("Bloque 8 · REFERENCES"));
+hu(2, "Unir tablas: `FROM users INNER JOIN posts @@ users.id = posts.user_id`", ["ON"],
+  "ON dice dónde unir: la PK de una tabla con la FK de la otra.", SQ("Bloque 9 · JOINs"));
+
+// ---- Alta
+mc(3, "Con los datos de la empresa (Sara no tiene departamento; Legal e I+D no tienen empleados), ¿cuántas filas da un `FULL OUTER JOIN` de empleados con departamentos?",
+  ["7: los 4 emparejados, Sara con departamento NULL y Legal e I+D con empleado NULL", "4", "5", "9"],
+  "INNER = 4 (Sara no sale); LEFT desde empleados = 5; FULL OUTER = 7.", SQ("Bloque 9 · Comparar JOINs"));
+mc(3, "`SELECT nombre FROM departamentos WHERE id NOT IN (SELECT departamento_id FROM empleados);` ¿Qué devuelve con los datos de la empresa?",
+  ["Ninguna fila, porque la subconsulta incluye un NULL (Sara)", "Legal e I+D", "Ventas y Tecnología", "Error de sintaxis"],
+  "NOT IN con algún NULL en la lista no devuelve nada. Arreglo: `WHERE departamento_id IS NOT NULL` dentro, o `LEFT JOIN … IS NULL`.", SQ("Bloque 10 · Subconsultas"));
+mc(3, "Usuarios con su número de publicaciones, incluido Sanji (0 posts). ¿Qué hay que contar tras el `LEFT JOIN`?",
+  ["`COUNT(posts.id)`: Sanji sale con 0", "`COUNT(*)`: Sanji sale con 0", "`SUM(posts.id)`", "No se puede con LEFT JOIN"],
+  "Con `COUNT(*)` Sanji saldría con 1, porque su fila existe (con posts a NULL). `COUNT(posts.id)` ignora los NULL.", SQ("Bloque 9 · JOIN + GROUP BY"));
+mc(3, "LEFT JOIN desde departamentos a empleados con `salario >= 40000`. ¿Qué cambia si la condición va en el ON o en el WHERE?",
+  ["En el ON salen los 4 departamentos (sin pareja con NULL); en el WHERE solo quedan Ana y Marta y desaparecen los departamentos sin pareja", "Nada, dan lo mismo", "En el ON da error", "En el WHERE salen más filas"],
+  "Filtrar la tabla derecha en el WHERE elimina las filas con NULL: el LEFT JOIN acaba funcionando como un INNER JOIN.", SQ("Bloque 9 · Extra"));
+mc(3, "¿Qué consulta devuelve lo mismo que `FROM users LEFT JOIN posts`?",
+  ["`FROM posts RIGHT JOIN users`", "`FROM users RIGHT JOIN posts`", "`FROM posts INNER JOIN users`", "`FROM posts LEFT JOIN users`"],
+  "LEFT conserva todo lo de la izquierda (FROM); RIGHT, todo lo de la derecha (JOIN). Cambiando el orden de las tablas se invierte.", SQ("Bloque 9 · ¿Qué JOIN usarías?"));
+mc(3, "Intentas `DELETE FROM users WHERE id = 1;` y Ada tiene publicaciones. ¿Qué ocurre?",
+  ["Error: la foreign key impide dejar publicaciones huérfanas", "Se borra Ada y sus posts", "Se borra Ada y los posts quedan con user_id NULL", "Se borra solo si está inactiva"],
+  "Por eso primero se crea la tabla del «uno» y se borra en el orden inverso.", SQ("Bloque 8 · REFERENCES"));
+mc(3, "Con `valoracion NUMERIC(2,1)`, ¿se puede guardar un 10? ¿Qué tipo usarías para 0.0–10.0?",
+  ["No (máximo 9.9); hace falta `NUMERIC(3,1)`", "Sí, NUMERIC(2,1) llega a 99.9", "No; hace falta FLOAT", "Sí, si se escribe 10.0"],
+  "NUMERIC(X, Y): X dígitos en total, Y decimales. Igual que NUMERIC(3,2) solo admite hasta 9.99, y para notas de 0 a 10 con dos decimales hace falta NUMERIC(4,2).", SQ("Bloque 3 · Ejercicios"));
+mc(3, "Desde Python con psycopg, insertas un usuario y no aparece en pgAdmin. ¿Qué has olvidado?",
+  ["`connection.commit()`: es obligatorio después de INSERT / UPDATE / DELETE", "`cur.fetchall()`", "`import os`", "Cerrar pgAdmin"],
+  "Sin commit, el cambio no se confirma.", SQ("Bloque 11 · psycopg"));
+mc(3, "¿Por qué en psycopg se escribe `cur.execute(\"SELECT title FROM posts WHERE user_id = %s;\", (1,))` y no un f-string?",
+  ["Para evitar la inyección SQL: los parámetros %s los escapa la librería", "Porque los f-strings no existen en Python 3", "Porque es más corto", "Porque %s convierte a mayúsculas"],
+  "Nunca pegues texto del usuario dentro del SQL.", SQ("Bloque 11 · psycopg"));
+mc(3, "¿Qué propiedad ACID garantiza que una transferencia no quede a medias (dinero restado de una cuenta pero no sumado en la otra)?",
+  ["Atomicidad", "Consistencia", "Aislamiento", "Durabilidad"],
+  "Atomicidad: la operación se hace entera o no se hace. Durabilidad: lo confirmado no se pierde aunque se apague el servidor.", SQ("Bloque 1 · Motores"));
+vf(3, "Toda columna del SELECT que no esté dentro de una función de agregación debe estar en el GROUP BY.", true,
+  "Es la regla del GROUP BY.", SQ("Bloque 6 · GROUP BY"));
+vf(3, "En la sintaxis de dbdiagram, `Ref: posts.user_id > users.id` indica una relación uno a uno.", false,
+  "`>` apunta del «muchos» al «uno» (muchos posts → un usuario). El uno a uno se escribe con `-`.", SQ("Bloque 7 · Diagramas con dbdiagram.io"));
+vf(3, "`cur.fetchall()` devuelve una lista de tuplas, con los valores en el orden del SELECT.", true,
+  "Por eso `fila[0]` es first_name y `fila[1]` el email en `SELECT first_name, email FROM users`.", SQ("Bloque 11 · psycopg"));
+hu(3, "Usuarios sin publicaciones:\n```\nSELECT users.first_name\nFROM users\n@@ JOIN posts ON users.id = posts.user_id\nWHERE posts.id @@;\n```", ["LEFT", "IS NULL"],
+  "Solo las filas de la izquierda sin pareja.", SQ("Bloque 9 · JOINs"));
+hu(3, "Ordena para obtener cuántas publicaciones tiene cada usuario (al menos 2), de más a menos:\n```\nSELECT user_id, COUNT(*) AS total\nFROM posts\n@@ user_id\n@@ COUNT(*) >= 2\nORDER BY total DESC;\n```", ["GROUP BY", "HAVING"],
+  "WHERE iría antes del GROUP BY y no puede usar COUNT.", SQ("Bloque 6 · Ejercicios"));
+hu(3, "Publicaciones de Ada sin saber su id:\n```\nSELECT title FROM posts\nWHERE user_id @@ (SELECT id FROM users WHERE first_name = 'Ada');\n```", ["="],
+  "La subconsulta devuelve UN valor, así que se compara con `=`. Si devolviera varios, `IN`.", SQ("Bloque 10 · Subconsultas"));
+hu(3, "Empleados que cobran menos que la media: `WHERE salario < (SELECT @@(salario) FROM empleados)`", ["AVG"],
+  "Con los datos de clase la media es 39 000: Luis, Pablo y Sara.", SQ("Bloque 10 · Práctica"));
+hu(3, "Leer todas las filas del resultado en psycopg: `filas = cur.@@()`", ["fetchall"],
+  "Antes: `connection = psycopg.connect(url)` y `cur = connection.cursor()`.", SQ("Bloque 11 · psycopg"));
+hu(3, "Crear la tabla solo si no existe: `CREATE TABLE @@ estudiantes (...)`", ["IF NOT EXISTS"],
+  "Y para borrar sin error: `DROP COLUMN IF EXISTS`.", SQ("Bloque 3 · CREATE"));
+hu(3, "Columna con fecha y hora con zona horaria (se guarda en UTC) y valor por defecto el momento actual: `fecha_alta @@ NOT NULL DEFAULT @@`", ["TIMESTAMPTZ", ["NOW()", "NOW", "CURRENT_TIMESTAMP"]],
+  "DATE guarda solo el día.", SQ("Bloque 1 · Tipos de datos"));
+hu(3, "Vaciar todas las filas pero conservar la tabla: `@@ TABLE estudiantes;`", ["TRUNCATE"],
+  "DROP TABLE eliminaría también la estructura.", SQ("Bloque 3 · ALTER, DROP y TRUNCATE"));
+
+/* ---------------------------- 8 · LIBRERÍAS DATA SCIENCE PYTHON ---------------------------- */
+bloque("ds");
+const DS = t => "Data Science · " + t;
+// ---- Baja
+mc(1, "Clasifica la pregunta «¿Qué distrito tuvo más alquileres en septiembre?»",
+  ["Descriptiva", "Diagnóstica", "Predictiva", "Prescriptiva"],
+  "Descriptivo = ¿qué ha pasado? (agregaciones). Diagnóstico = ¿por qué? Predictivo = ¿qué pasará? Prescriptivo = ¿qué deberíamos hacer?", DS("Bloque 1 · Cuatro tipos de análisis"));
+mc(1, "¿En qué fases del ciclo de un proyecto de datos se va la mayor parte del tiempo real?",
+  ["Conseguir, limpiar y entender los datos (fases 2, 3 y 4)", "En entrenar el modelo", "En la comunicación final", "En plantear la pregunta"],
+  "Ciclo: pregunta → datos → limpieza → exploración → modelo → comunicación. El machine learning es solo una parte.", DS("Bloque 1 · El ciclo de un proyecto"));
+mc(1, "¿Qué librería se usa para cada cosa en el curso?",
+  ["NumPy arrays numéricos · pandas tablas con etiquetas · Matplotlib/Seaborn gráficos · scikit-learn modelos", "pandas gráficos · NumPy modelos · scikit-learn tablas", "Matplotlib tablas · Seaborn arrays · NumPy modelos", "Todas hacen lo mismo"],
+  "Todas trabajan sobre arrays de NumPy; por eso se empieza por ahí.", DS("Bloque 1 · El ecosistema del curso"));
+mc(1, "¿Qué atributo de un array dice su forma (filas, columnas)?",
+  ["`shape`", "`ndim`", "`dtype`", "`size`"],
+  "`ndim` = número de dimensiones, `dtype` = tipo de los elementos, `size` = número total de elementos.", DS("Bloque 2 · El ndarray"));
+mc(1, "¿Qué rol del equipo se encarga de que los datos de las estaciones lleguen cada hora sin errores a la base de datos?",
+  ["Data engineer", "Data analyst", "Data scientist", "ML engineer"],
+  "El ML engineer pone los modelos en producción y vigila que sigan funcionando; el analyst hace informes; el scientist analiza a fondo y modela.", DS("Bloque 1 · Roles"));
+mc(1, "¿Qué gráfico usarías para ver cómo evoluciona algo en el tiempo?",
+  ["Línea (`ax.plot` / `sns.lineplot`)", "Barras", "Histograma", "Tarta"],
+  "Barras para comparar categorías, histograma o boxplot para distribuciones y dispersión para relacionar dos variables.", DS("Bloque 10 · Qué gráfico para qué pregunta"));
+vf(1, "Un array de NumPy puede tener elementos de tipos distintos, cada uno con su propio dtype.", false,
+  "Todos comparten el mismo dtype. Si mezclas tipos, NumPy elige el más general: `[1, 2, 3.5]` → float64; `[1, 2, \"3\"]` → texto (`<U21`).", DS("Bloque 2 · El ndarray"));
+vf(1, "`np.arange(0, 24, 3)` incluye el 24.", false,
+  "Como range: inicio, fin (NO incluido), paso → `[0 3 6 … 21]`. `np.linspace(18, 30, 5)` sí incluye los extremos.", DS("Bloque 2 · Constructores habituales"));
+vf(1, "Un DataFrame de pandas es un conjunto de Series que comparten índice.", true,
+  "Una Series es un array con índice. El DataFrame tiene filas con índice, columnas con nombre y un tipo por columna.", DS("Bloque 6 · De arrays a tablas"));
+hu(1, "Importar NumPy con su alias habitual: `import numpy as @@`", ["np"],
+  "pandas → `pd`, matplotlib.pyplot → `plt`, seaborn → `sns`.", DS("Bloque 1 · El ecosistema"));
+hu(1, "Un array de 5 ceros: `np.@@(5)`", ["zeros"],
+  "Unos: `np.ones((2, 3))`; todo con un valor: `np.full((2, 2), 20)`.", DS("Bloque 2 · Constructores"));
+hu(1, "Cambiar la forma de un array de 24 elementos a 4 filas por 6 columnas: `a.@@(4, 6)`", ["reshape"],
+  "Con `-1` NumPy calcula esa dimensión: `a.reshape(-1, 12)` → (2, 12).", DS("Bloque 2 · Constructores"));
+hu(1, "Cargar un CSV en pandas: `stations = pd.@@(\"data/stations.csv\")`", ["read_csv"],
+  "Para JSON: `pd.read_json`.", DS("Bloque 6 · Cargar datos"));
+hu(1, "Ver las primeras filas de un DataFrame: `stations.@@(3)`", ["head"],
+  "Es el primer paso del ritual de inspección.", DS("Bloque 6 · El ritual de inspección"));
+hu(1, "Contar los nulos de cada columna: `stations.isna().@@()`", ["sum"],
+  "True cuenta como 1.", DS("Bloque 6 · El ritual de inspección"));
+hu(1, "Crear la figura y los ejes en Matplotlib: `fig, ax = plt.@@()`", ["subplots"],
+  "La Figure es el lienzo y cada Axes un gráfico dentro del lienzo.", DS("Bloque 10 · Figure y Axes"));
+
+// ---- Media
+mc(2, "¿Qué devuelve `grid.sum(axis=0)` con `grid = np.array([[2, 8, 5, 1], [0, 3, 9, 4], [6, 6, 2, 0]])`?",
+  ["`[ 8 17 16  5]` (un valor por columna)", "`[16 16 14]` (un valor por fila)", "`46`", "`[2 8 5 1]`"],
+  "El eje que indicas es el que desaparece: axis=0 recorre las filas y deja un valor por columna. axis=1 da `[16 16 14]`.", DS("Bloque 4 · axis"));
+mc(2, "Con `grid = np.arange(1, 21).reshape(4, 5)`, ¿qué es `grid[:, 3]`?",
+  ["La columna 3 entera: `[ 4  9 14 19]`", "La fila 3: `[16 17 18 19 20]`", "El elemento 3", "Las 3 primeras columnas"],
+  "`a[filas, columnas]`; `:` = todas. `grid[1, 2]` = 8.", DS("Bloque 3 · Indexar"));
+mc(2, "¿Qué muestra este código?\n```\nx = np.array([2.7, 3.2, -1.8])\nprint(x.astype(int))\n```",
+  ["`[ 2  3 -1]`", "`[ 3  3 -2]`", "`[ 2  3 -2]`", "Error"],
+  "Pasar a entero TRUNCA (corta los decimales), no redondea. Para redondear: `np.round(x).astype(int)` → `[ 3  3 -2]`.", DS("Bloque 2 · Constructores"));
+mc(2, "¿Cómo se combinan dos condiciones en una máscara de NumPy o pandas?",
+  ["`(a > 8) & (a < 12)`: con `&`, `|`, `~` y cada condición entre paréntesis", "`a > 8 and a < 12`", "`a > 8 && a < 12`", "`(a > 8) + (a < 12)`"],
+  "Con arrays, `and`, `or` y `not` dan error.", DS("Bloque 3 · Máscaras booleanas"));
+mc(2, "¿Qué diferencia hay entre `loc` e `iloc`?",
+  ["`loc` selecciona por ETIQUETA (índice y nombre de columna); `iloc` por POSICIÓN, como NumPy", "Son iguales", "`iloc` es por etiqueta y `loc` por posición", "`loc` solo sirve para filas"],
+  "Ejemplos: `stations.loc[5, \"name\"]` y `stations.iloc[0, :3]`.", DS("Bloque 7 · Seleccionar"));
+mc(2, "¿Qué devuelve `stations[\"district\"]` y qué devuelve `stations[[\"name\", \"capacity\"]]`?",
+  ["Una Series y un DataFrame", "Dos DataFrames", "Dos Series", "Un DataFrame y una Series"],
+  "Una columna → Series; una lista de columnas → DataFrame.", DS("Bloque 7 · Seleccionar"));
+mc(2, "Un CSV exportado desde un Excel en español usa punto y coma y coma decimal. ¿Cómo lo lees?",
+  ["`pd.read_csv(ruta, sep=\";\", decimal=\",\")`", "`pd.read_csv(ruta)` sin más", "`pd.read_excel(ruta)`", "`pd.read_csv(ruta, encoding=\";\")`"],
+  "Otros parámetros: `usecols`, `parse_dates`, `na_values`, `encoding`.", DS("Bloque 6 · Cargar datos"));
+mc(2, "En pandas, ¿qué hace `merge` con `how=\"left\"`?",
+  ["Se queda con todas las filas de la izquierda; si no hay pareja, NaN", "Solo las filas con pareja en las dos tablas", "Todas las de la derecha", "Todas las de las dos"],
+  "Es el JOIN de pandas: inner, left, right y outer, como en SQL. `left` es el uso típico para añadir información a una tabla.", DS("Bloque 9 · merge"));
+mc(2, "¿Qué gráfico usarías para ver si se relacionan dos variables numéricas?",
+  ["Dispersión (`ax.scatter` / `sns.scatterplot`)", "Línea", "Barras", "Tarta en 3D"],
+  "Recuerda: nada de 3D ni tartas, y el título debe concluir.", DS("Bloque 10 · Qué gráfico para qué pregunta"));
+vf(2, "Un slice de NumPy (`block = grid[:2, :2]`) es una copia independiente: modificarlo no cambia `grid`.", false,
+  "Es una VISTA que comparte memoria con grid. Para una copia independiente: `grid[:2, :2].copy()`. En pandas vuelve como SettingWithCopyWarning.", DS("Bloque 3 · Un slice es una vista"));
+vf(2, "`np.nan == np.nan` es True.", false,
+  "Es False siempre. Los nulos se detectan con `np.isnan` (o `isna()` en pandas).", DS("Bloque 4 · Funciones vectorizadas"));
+vf(2, "En `dayofweek`, el lunes es 0 y el domingo 6, así que `dayofweek >= 5` es fin de semana.", true,
+  "`ts.dt.day_name()` da el nombre del día y `ts.dt.hour` la hora.", DS("Bloque 8 · Fechas"));
+vf(2, "Correlación implica causalidad: si la lluvia y los alquileres se mueven a la vez, la lluvia causa la bajada.", false,
+  "Un análisis exploratorio plantea hipótesis, no las demuestra.", DS("Bloque 11 · Seaborn"));
+hu(2, "Generador de números aleatorios reproducible: `rng = np.random.@@(42)`", ["default_rng"],
+  "Siempre con semilla. Conteos (alquileres por hora): `rng.poisson(lam=4, size=(3, 8))`.", DS("Bloque 2 · Constructores"));
+hu(2, "Copia independiente de un trozo del array: `block = grid[:2, :2].@@()`", ["copy"],
+  "Sin copy es una vista: modificar block cambiaría grid.", DS("Bloque 3 · Un slice es una vista"));
+hu(2, "Tipos y no nulos de cada columna: `stations.@@()`. Mínimos, máximos y medias: `stations.@@()`.", ["info", "describe"],
+  "En `describe` salen los valores imposibles (999 alquileres, capacidades negativas…).", DS("Bloque 6 · El ritual de inspección"));
+hu(2, "Filas repetidas: `stations.@@().sum()`", ["duplicated"],
+  "Para quitarlas: `drop_duplicates()`.", DS("Bloque 6 · El ritual de inspección"));
+hu(2, "Filtrar estaciones de una lista de distritos: `stations[stations[\"district\"].@@([\"Algirós\", \"Campanar\"])]`", ["isin"],
+  "Otros atajos: `.str.contains(\"Avenida\")`, `.between(5, 10)`, `query(\"capacity > 25\")`.", DS("Bloque 7 · Filtrar"));
+hu(2, "Convertir texto a fecha: `pd.@@(df[\"timestamp\"])`", ["to_datetime"],
+  "Después ya puedes usar `.dt.hour`, `.dt.day_name()`, `.dt.dayofweek`.", DS("Bloque 8 · Fechas"));
+hu(2, "Quitar espacios a los lados de un texto en una columna: `d.str.@@()`", ["strip"],
+  "Y las variantes se corrigen con `replace` y un diccionario.", DS("Bloque 8 · Limpieza"));
+hu(2, "Media ignorando los NaN: `np.@@([12, np.nan, 8])` → 10.0", ["nanmean"],
+  "`lecturas.mean()` con un nan daría nan.", DS("Bloque 4 · Funciones vectorizadas"));
+
+// ---- Alta
+mc(3, "¿Qué pasa al hacer `grid / grid.sum(axis=1)` con `grid` de forma (3, 4)?",
+  ["Error de broadcasting: (3, 4) frente a (3,) no son compatibles; hay que usar `keepdims=True`", "Divide cada fila por su total", "Divide cada columna por su total", "Devuelve un número"],
+  "Se comparan dimensiones de derecha a izquierda: 4 frente a 3, ninguno es 1. Con `keepdims=True` el total tiene forma (3, 1) y se estira.", DS("Bloque 5 · Broadcasting"));
+mc(3, "¿Qué hace `demo[\"bikes\"].ffill()` sin `groupby` en una tabla con varias estaciones?",
+  ["Copia el último valor de la fila anterior aunque sea de otra estación (error típico)", "Rellena con 0", "Borra las filas con nulos", "Rellena con la media de la estación"],
+  "Lo correcto es `demo.groupby(\"station\")[\"bikes\"].ffill()`, que no mezcla estaciones. La primera lectura de cada estación sigue vacía: para eso está `bfill`.", DS("Bloque 8 · Qué hacer con los nulos"));
+mc(3, "¿Por qué rellenar las bicis disponibles nulas con `fillna(0)` es mala idea?",
+  ["Porque 0 bicis es un dato falso: no sabemos que la estación estuviera vacía", "Porque fillna no existe", "Porque borra filas", "Porque convierte la columna en texto"],
+  "La estrategia depende del significado del dato. Para las bicis: último conocido dentro de cada estación. Para la temperatura máxima: interpolar.", DS("Bloque 8 · Qué hacer con los nulos"));
+mc(3, "`np.std` y `pandas.std` dan distinto con `[2, 4, 4, 4, 5, 5, 7, 9]` (2.0 frente a 2.138). ¿Por qué?",
+  ["NumPy divide entre n (`ddof=0`) y pandas entre n − 1 (`ddof=1`, desviación muestral)", "Por un error de redondeo de NumPy", "Porque pandas ignora el primer valor", "Porque pandas usa float32"],
+  "Con pocos datos la diferencia se nota.", DS("Bloque 4 · Funciones vectorizadas"));
+mc(3, "¿Qué diferencia hay entre `transform` y `agg` en un `groupby`?",
+  ["`transform` devuelve un valor por fila, alineado con la tabla original; `agg` devuelve uno por grupo", "Son iguales", "`agg` devuelve uno por fila", "`transform` solo funciona con fechas"],
+  "Por eso el z-score por estación se calcula con `g.transform(\"mean\")` y `g.transform(\"std\")`.", DS("Bloque 9 · Series temporales"));
+mc(3, "¿Para qué sirve `validate=\"many_to_one\"` en un `merge`?",
+  ["Para que pandas falle si la tabla de la derecha tiene claves repetidas (si no, el merge multiplica filas sin avisar)", "Para ordenar el resultado", "Para borrar duplicados", "Para convertir los tipos"],
+  "Uso: `clean.merge(stations, on=\"station_id\", how=\"left\", validate=\"many_to_one\")`.", DS("Bloque 9 · merge"));
+mc(3, "Entrenas una regresión lineal. ¿Con qué se compara su MAE para saber si aporta algo?",
+  ["Con el MAE del modelo base, que predice siempre la media de y_train", "Con el MAE sobre los datos de entrenamiento", "Con el coeficiente `coef_`", "Con el número de filas"],
+  "Sin modelo base no sabemos si el modelo aporta. Y nunca se evalúa con los datos de entrenamiento.", DS("Bloque 13 · Machine learning"));
+mc(3, "Quieres descubrir tipos de estación parecidas sin mirar el distrito ni tener una respuesta conocida. ¿Qué usas?",
+  ["Aprendizaje no supervisado, por ejemplo KMeans", "Una regresión lineal", "`train_test_split`", "Un modelo base"],
+  "Supervisado: ejemplos con la respuesta conocida (regresión y clasificación). No supervisado: el algoritmo busca grupos.", DS("Bloque 13 · Supervisado y no supervisado"));
+mc(3, "¿Qué hace `np.where(m > 5)` con UN solo argumento?",
+  ["Devuelve una tupla con las posiciones donde la condición es True (un array por dimensión)", "Un if/else elemento a elemento", "Los valores mayores que 5", "Un array de True/False"],
+  "Para tener parejas (fila, columna): `np.argwhere`. Con tres argumentos, `np.where(cond, \"ok\", \"bajo\")` sí es un if/else.", DS("Bloque 4 · Funciones vectorizadas"));
+mc(3, "¿Por qué `d.str.strip().str.title()` no sirve para normalizar los distritos?",
+  ["Porque pone en mayúscula también «del»: «El Pla del Real» pasa a «El Pla Del Real»", "Porque title no existe en pandas", "Porque borra los acentos", "Porque convierte a minúsculas"],
+  "Mejor `strip()` y un diccionario con `replace` para las variantes.", DS("Bloque 8 · Limpieza"));
+vf(3, "Con broadcasting, un array (3, 4) y otro (3, 1) son compatibles: el 1 se estira hasta 4.", true,
+  "Son compatibles si las dimensiones son iguales o una vale 1. (3, 4) con (4,) también: a B le falta una dimensión y se le añade por la izquierda.", DS("Bloque 5 · Broadcasting"));
+vf(3, "`rng.integers(18, 30)` puede devolver el 30.", false,
+  "Da enteros de 18 a 29: el final no se incluye. `rng.random(3)` da decimales en [0, 1).", DS("Bloque 2 · Constructores"));
+vf(3, "Una fecha leída de un CSV y otra de un JSON pueden quedar como `datetime64[ns]` y `datetime64[us]`, y el merge por fecha falla hasta igualarlas.", true,
+  "Se igualan antes con `.astype(\"datetime64[ns]\")`.", DS("Bloque 9 · merge"));
+hu(3, "Dividir cada fila por su total con broadcasting: `totals = grid.sum(axis=1, @@=True)`", ["keepdims"],
+  "También vale `totals[:, np.newaxis]`. Cada fila pasa a sumar 1.", DS("Bloque 5 · Dividir cada fila por su total"));
+hu(3, "Separar en entrenamiento y test:\n```\nX_train, X_test, y_train, y_test = @@(X, y, test_size=0.3, random_state=42)\n```", ["train_test_split"],
+  "Viene de `sklearn.model_selection`.", DS("Bloque 13 · El mismo flujo para cualquier modelo"));
+hu(3, "El flujo de scikit-learn: `model = LinearRegression()`, `model.@@(X_train, y_train)`, `pred = model.@@(X_test)`.", ["fit", "predict"],
+  "Crear, entrenar, predecir. Cambiar de modelo es cambiar una línea.", DS("Bloque 13 · El mismo flujo"));
+hu(3, "Error medio en valor absoluto, en las mismas unidades que y: `@@(y_test, pred)`", ["mean_absolute_error"],
+  "Es el MAE. Viene de `sklearn.metrics`.", DS("Bloque 13 · De describir a predecir"));
+hu(3, "Alquileres por día y media móvil de 7 días: `series.@@(\"D\").sum().@@(7).mean()`", ["resample", "rolling"],
+  "Necesita una fecha como índice (`set_index(\"timestamp\")`). Por semanas: `resample(\"W\")`.", DS("Bloque 9 · Series temporales"));
+hu(3, "Rellenar con el último valor conocido de SU estación: `demo.@@(\"station\")[\"bikes\"].ffill()`", ["groupby"],
+  "Sin groupby, la estación 2 heredaría el último valor de la estación 1.", DS("Bloque 8 · Qué hacer con los nulos"));
+hu(3, "Posiciones que ordenarían el array: `np.@@(uso)`; con `[::-1][:2]` obtienes las 2 mayores.", ["argsort"],
+  "Con `uso = [40, 95, 12, 70]`: `np.argsort(uso)` → `[2 0 3 1]` y las dos más usadas son la 1 y la 3.", DS("Bloque 4 · Funciones vectorizadas"));
+hu(3, "Recortar valores a un rango: `np.@@([-2, 5, 40], 0, 30)` → `[ 0  5 30]`", ["clip"],
+  "Se usa en el saldo de una estación con capacidad máxima (junto con `np.cumsum`).", DS("Bloque 4 · Funciones vectorizadas"));
+
+
+/* ================== UTILIDADES ================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function hash(s){ let h=0; for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;} return "q"+(h>>>0).toString(36); }
+Q.forEach(q => q.id = hash(q.b+"|"+q.t+"|"+q.q));
+function norm(s, cs){
+  const t = String(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return (cs ? t : t.toLowerCase())
+    .replace(/^[\s`'"]+|[\s`'";]+$/g,"").replace(/\s+/g," ").trim();
+}
+// Texto con `código` en línea y bloques ``` ... ```; los @@ se convierten en huecos
+function render(text, gaps){
+  let gi = 0;
+  const gapHtml = () => { const i = gi++; const w = gaps ? Math.max(10, ...gaps[i].map(x=>x.length)) : 4;
+    return `<input class="gap" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${w+3}ch" aria-label="Hueco ${i+1}">`; };
+  const parts = String(text).split("```");
+  return parts.map((p, idx) => {
+    if (idx % 2 === 1) { // bloque de código
+      const body = p.replace(/^\n/,"").replace(/\n$/,"");
+      return "<pre><code>" + esc(body).replace(/@@/g, () => gapHtml()) + "</code></pre>";
+    }
+    return p.split("\n").filter(x=>x.trim()!=="").map(line => {
+      let h = esc(line).replace(/`([^`]+)`/g, (m, c) => "<code>" + c.replace(/@@/g, "\u0000") + "</code>");
+      h = h.replace(/@@|\u0000/g, () => gapHtml());
+      return "<p>" + h + "</p>";
+    }).join("");
+  }).join("");
+}
+function inline(s){ return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>"); }
+
+/* ================== PROGRESO (localStorage, opcional) ================== */
+const KEY = "plataforma-estudio-b1-v1";
+let ST = {res:{}, fallos:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) ST = Object.assign(ST, JSON.parse(raw)); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} }
+function registrar(q, ok){
+  const r = ST.res[q.id] || {ok:0, ko:0}; ok ? r.ok++ : r.ko++; ST.res[q.id] = r;
+  if (ok) { if (ST.fallos[q.id]) { ST.fallos[q.id]--; if (ST.fallos[q.id] <= 0) delete ST.fallos[q.id]; } }
+  else ST.fallos[q.id] = 2; // hay que acertarla 2 veces para que salga de la lista de fallos
+  save();
+}
+
+/* ================== ESTADO DE LA UI ================== */
+const cfg = { bloques: new Set(Object.keys(BLOQUES)), niveles: new Set([1,2,3]), tipo: "todos", n: 15, soloFallos: false };
+const exCfg = { bloques: new Set(Object.keys(BLOQUES)), nivel: "mix", nTest: 20, nHuecos: 10 };
+// Corrección con penalización: compartida por Practicar y Simulacro, y recordada en el navegador
+let penaliza = false;
+try { penaliza = localStorage.getItem(KEY+"-penaliza") === "si"; } catch(e){}
+function setPenaliza(v){ penaliza = v; try { localStorage.setItem(KEY+"-penaliza", v ? "si" : "no"); } catch(e){} }
+const PEN_TXT = [["no","Los errores no restan"],["si","Los errores restan: test −1/3 · V/F −1"]];
+// lo que resta una respuesta de test fallada (los huecos y las preguntas en blanco no restan)
+const resta = q => q.t === "vf" ? 1 : q.t === "test" ? 1/3 : 0;
+let vista = "practica";
+let sesion = null;
+
+function filtrar(c){
+  return Q.filter(q => c.bloques.has(q.b) && c.niveles.has(q.l) &&
+    (c.tipo === "todos" || q.t === c.tipo) &&
+    (!c.soloFallos || ST.fallos[q.id]));
+}
+
+/* ================== PRÁCTICA ================== */
+function chips(name, items, isOn){
+  return items.map(([v, label]) => `<button class="chip ${isOn(v)?"on":""}" data-g="${name}" data-v="${v}" type="button">${label}</button>`).join("");
+}
+function vistaPractica(){
+  if (sesion && sesion.modo === "practica") return pintarPregunta();
+  const disponibles = filtrar(cfg).length;
+  const nFallos = Object.keys(ST.fallos).length;
+  $("#app").innerHTML = `
+  <div class="card">
+    <h2>Practicar con corrección al momento</h2>
+    <p class="muted small" style="margin-top:0">Eliges clase, dificultad y tipo de pregunta. Después de cada respuesta ves si has acertado, por qué, y en qué bloque del temario está.</p>
+    <div class="lbl">Clases</div>
+    <div class="row">${chips("bloque", Object.entries(BLOQUES).map(([k,v])=>[k,v.n]), v=>cfg.bloques.has(v))}
+      <button class="chip" data-g="bloque" data-v="*" type="button">Todas</button></div>
+    <div class="lbl">Dificultad</div>
+    <div class="row">${chips("nivel", [[1,"Baja"],[2,"Media"],[3,"Alta"]], v=>cfg.niveles.has(+v))}</div>
+    <div class="lbl">Tipo de pregunta</div>
+    <div class="row">${chips("tipo", [["todos","Todas"],["test","Test (a/b/c/d)"],["vf","Verdadero o falso"],["hueco","Rellenar huecos"]], v=>cfg.tipo===v)}</div>
+    <div class="lbl">Número de preguntas</div>
+    <div class="row">${chips("n", [[10,"10"],[15,"15"],[25,"25"],[999,"Todas"]], v=>cfg.n==v)}</div>
+    <div class="lbl">Corrección</div>
+    <div class="row">${chips("pen", PEN_TXT, v=>(v==="si")===penaliza)}</div>
+    <div class="lbl">Origen</div>
+    <div class="row">${chips("fallos", [["no","Todo el banco"],["si",`Solo mis fallos (${nFallos})`]], v=>(v==="si")===cfg.soloFallos)}</div>
+    <div class="actions">
+      <span class="muted small">${disponibles} preguntas disponibles con estos filtros</span>
+      <button class="btn" id="go" type="button" ${disponibles?"":"disabled"}>Empezar</button>
+    </div>
+  </div>
+  <div class="note">Atajos: teclas <b>1–4</b> para elegir opción, <b>Intro</b> para comprobar y pasar a la siguiente. En los huecos de comandos y código cuentan las mayúsculas, como en la terminal.</div>`;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const g = b.dataset.g, v = b.dataset.v;
+    if (g === "bloque") { if (v === "*") cfg.bloques = new Set(Object.keys(BLOQUES)); else if (cfg.bloques.has(v) && cfg.bloques.size>1) cfg.bloques.delete(v); else cfg.bloques.add(v); }
+    if (g === "nivel") { const n=+v; if (cfg.niveles.has(n) && cfg.niveles.size>1) cfg.niveles.delete(n); else cfg.niveles.add(n); }
+    if (g === "tipo") cfg.tipo = v;
+    if (g === "n") cfg.n = +v;
+    if (g === "fallos") cfg.soloFallos = v === "si";
+    if (g === "pen") setPenaliza(v === "si");
+    vistaPractica();
+  });
+  $("#go").onclick = () => {
+    const lista = shuffle(filtrar(cfg)).slice(0, cfg.n);
+    sesion = {modo:"practica", lista: lista.map(prep), i:0, aciertos:0, puntos:0, fallos:[]};
+    pintarPregunta();
+  };
+}
+function prep(q){
+  const p = {q};
+  if (q.t === "test") { p.orden = shuffle(q.o.map((_,i)=>i)); }
+  else if (q.t === "vf") { p.orden = [0,1]; }
+  return p;
+}
+function cabecera(p, i, total){
+  const B = BLOQUES[p.q.b];
+  const tipo = p.q.t === "hueco" ? "Rellenar huecos" : p.q.t === "vf" ? "Verdadero o falso" : "Test";
+  return `<div class="row small"><span class="tag b" style="background:${B.c}">${B.n}</span><span class="tag">${NIVELES[p.q.l]}</span><span class="tag">${tipo}</span>
+   <span class="muted" style="margin-left:auto">${i+1} / ${total}</span></div>
+   <div class="progress"><i style="width:${(i/total)*100}%"></i></div>`;
+}
+function cuerpo(p){
+  const q = p.q;
+  let h = `<div class="q">${render(q.q, q.ans)}</div>`;
+  if (q.t !== "hueco") {
+    h += `<div class="opts">` + p.orden.map((oi, k) =>
+      `<button class="opt ${p.sel===oi?"sel":""}" data-oi="${oi}" type="button"><span class="k">${q.t==="vf"?(oi===0?"V":"F"):"ABCD"[k]}</span><span>${inline(q.o[oi])}</span></button>`).join("") + `</div>`;
+  }
+  return h;
+}
+function corregir(p, root){
+  const q = p.q;
+  if (q.t === "hueco") {
+    const ins = [...root.querySelectorAll("input.gap")];
+    p.resp = ins.map(x => x.value);
+    p.okGaps = ins.map((x, i) => q.ans[i].some(a => norm(a, q.cs) === norm(x.value, q.cs)));
+    p.ok = p.okGaps.every(Boolean);
+    // solo fallan mayúsculas o minúsculas
+    p.casi = !p.ok && ins.every((x, i) => q.ans[i].some(a => norm(a) === norm(x.value)));
+  } else {
+    p.ok = p.sel === q.a;
+  }
+  return p.ok;
+}
+function feedback(p){
+  const q = p.q;
+  let sol = "";
+  if (q.t === "hueco") sol = "Respuesta: " + q.ans.map(a => "<code>"+esc(a[0])+"</code>").join(" · ");
+  else if (!p.ok) sol = "Correcta: <b>" + inline(q.o[q.a]) + "</b>";
+  const casi = p.casi ? "Casi: solo fallan las mayúsculas o minúsculas, y en comandos y código cuentan.<br>" : "";
+  return `<div class="fb ${p.ok?"ok":"bad"}"><b class="t">${p.ok?"¡Correcto!":"No es correcto"}</b>${casi}${sol?sol+"<br>":""}${inline(q.e)}<span class="src">Fuente: ${esc(q.s)} · ${enlaceTemario(q.b)}</span></div>`;
+}
+function marcar(p, root){
+  const q = p.q;
+  if (q.t === "hueco") {
+    root.querySelectorAll("input.gap").forEach((x, i) => { x.value = p.resp ? p.resp[i] : x.value; x.disabled = true; x.classList.add(p.okGaps[i]?"ok":"bad"); });
+  } else {
+    root.querySelectorAll(".opt").forEach(b => { const oi = +b.dataset.oi; b.disabled = true;
+      if (oi === q.a) b.classList.add("ok"); else if (oi === p.sel) b.classList.add("bad"); });
+  }
+}
+function pintarPregunta(){
+  const s = sesion;
+  if (s.i >= s.lista.length) return finPractica();
+  const p = s.lista[s.i];
+  $("#app").innerHTML = `<div class="card" id="qc">${cabecera(p, s.i, s.lista.length)}${cuerpo(p)}<div id="fbx"></div>
+    <div class="actions"><button class="btn sec" id="salir" type="button">Terminar</button>
+    <button class="btn" id="chk" type="button">Comprobar</button></div></div>`;
+  const root = $("#qc");
+  let hecho = false;
+  root.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (hecho) return; p.sel = +b.dataset.oi;
+    root.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); });
+  const first = root.querySelector("input.gap"); if (first) first.focus();
+  const accion = () => {
+    if (!hecho) {
+      if (p.q.t !== "hueco" && p.sel === undefined) return;
+      hecho = true;
+      const ok = corregir(p, root); registrar(p.q, ok);
+      if (ok) { s.aciertos++; s.puntos++; } else { s.fallos.push(p); s.puntos -= resta(p.q); }
+      marcar(p, root);
+      $("#fbx").innerHTML = feedback(p);
+      $("#chk").textContent = s.i + 1 < s.lista.length ? "Siguiente" : "Ver resultado";
+      $("#chk").focus();
+    } else { s.i++; pintarPregunta(); }
+  };
+  $("#chk").onclick = accion;
+  $("#salir").onclick = () => { s.lista = s.lista.slice(0, s.i + (hecho?1:0)); finPractica(); };
+  document.onkeydown = ev => {
+    if (vista !== "practica" || !sesion || sesion !== s) return;
+    if (ev.key === "Enter") { ev.preventDefault(); accion(); return; }
+    if (!hecho && p.q.t !== "hueco" && /^[1-4]$/.test(ev.key)) { const b = root.querySelectorAll(".opt")[+ev.key-1]; if (b) b.click(); }
+  };
+}
+function finPractica(){
+  const s = sesion; const total = s.lista.length;
+  const notaSin = total ? (s.aciertos / total * 10) : 0;
+  const notaCon = total ? Math.max(0, s.puntos / total * 10) : 0;
+  const nota = penaliza ? notaCon : notaSin;
+  const fmt = x => x.toFixed(2).replace(".",",");
+  $("#app").innerHTML = `<div class="card"><h2>Resultado</h2>
+    <div class="score">${fmt(nota)} <span class="muted" style="font-size:1rem;font-weight:400">/ 10</span></div>
+    <p class="muted">${s.aciertos} de ${total} correctas · ${penaliza?"Con":"Sin"} penalización por errores.</p>
+    <p class="small muted">${penaliza?`Sin penalización habrías sacado un ${fmt(notaSin)}.`:`Si los errores restaran, sacarías un ${fmt(notaCon)}.`}</p>
+    <div class="actions"><button class="btn sec" id="nueva" type="button">Nueva práctica</button>
+    ${s.fallos.length?`<button class="btn" id="rep" type="button">Repetir las ${s.fallos.length} falladas</button>`:""}</div></div>
+    ${s.fallos.length?`<div class="card"><h2>Repasa lo que has fallado</h2>${s.fallos.map(revisionHtml).join("")}</div>`:""}`;
+  $("#nueva").onclick = () => { sesion = null; vistaPractica(); };
+  if (s.fallos.length) $("#rep").onclick = () => { sesion = {modo:"practica", lista: shuffle(s.fallos.map(f=>prep(f.q))), i:0, aciertos:0, puntos:0, fallos:[]}; pintarPregunta(); };
+  document.onkeydown = null;
+}
+function revisionHtml(p){
+  const q = p.q, B = BLOQUES[q.b];
+  let tu = "";
+  if (q.t === "hueco") tu = "Tu respuesta: " + (p.resp||[]).map(r => "<code>"+(esc(r)||"(vacío)")+"</code>").join(" · ");
+  else if (p.sel !== undefined) tu = "Tu respuesta: " + inline(q.o[p.sel]);
+  else tu = "Sin responder";
+  const sol = q.t === "hueco" ? q.ans.map(a=>"<code>"+esc(a[0])+"</code>").join(" · ") : inline(q.o[q.a]);
+  return `<div class="rev"><div class="small"><span class="tag b" style="background:${B.c}">${B.n}</span><span class="tag">${NIVELES[q.l]}</span></div>
+    <div class="q">${render(q.q.replace(/@@/g,"____"), null)}</div>
+    <div class="small">${tu}<br><b>Correcta:</b> ${sol}</div>
+    <div class="note">${inline(q.e)} <br><span class="small">Fuente: ${esc(q.s)} · ${enlaceTemario(q.b)}</span></div></div>`;
+}
+
+/* ================== SIMULACRO ================== */
+function vistaExamen(){
+  if (sesion && sesion.modo === "examen") return pintarExamen();
+  const pool = Q.filter(q => exCfg.bloques.has(q.b) && (exCfg.nivel === "mix" || q.l == exCfg.nivel));
+  const nT = pool.filter(q=>q.t!=="hueco").length, nH = pool.filter(q=>q.t==="hueco").length;
+  $("#app").innerHTML = `<div class="card">
+    <h2>Simulacro de examen</h2>
+    <p class="muted small" style="margin-top:0">Como en el examen: primero la parte de test (opciones y verdadero/falso) y después la de rellenar huecos. No ves las soluciones hasta que entregas.</p>
+    <div class="lbl">Clases que entran</div>
+    <div class="row">${chips("eb", Object.entries(BLOQUES).map(([k,v])=>[k,v.n]), v=>exCfg.bloques.has(v))}
+      <button class="chip" data-g="eb" data-v="*" type="button">Todas</button></div>
+    <div class="lbl">Dificultad</div>
+    <div class="row">${chips("en", [["mix","Mezcla"],[1,"Baja"],[2,"Media"],[3,"Alta"]], v=>exCfg.nivel==v)}</div>
+    <div class="lbl">Preguntas de test</div>
+    <div class="row">${chips("et", [[10,"10"],[20,"20"],[30,"30"],[40,"40"]], v=>exCfg.nTest==v)}</div>
+    <div class="lbl">Preguntas de huecos</div>
+    <div class="row">${chips("eh", [[5,"5"],[10,"10"],[15,"15"],[20,"20"]], v=>exCfg.nHuecos==v)}</div>
+    <div class="lbl">Corrección del test</div>
+    <div class="row">${chips("ep", PEN_TXT, v=>(v==="si")===penaliza)}</div>
+    <div class="actions"><span class="muted small">Disponibles: ${nT} de test y ${nH} de huecos</span>
+    <button class="btn" id="go" type="button">Empezar simulacro</button></div></div>`;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const g = b.dataset.g, v = b.dataset.v;
+    if (g === "eb") { if (v === "*") exCfg.bloques = new Set(Object.keys(BLOQUES)); else if (exCfg.bloques.has(v) && exCfg.bloques.size>1) exCfg.bloques.delete(v); else exCfg.bloques.add(v); }
+    if (g === "en") exCfg.nivel = v === "mix" ? "mix" : +v;
+    if (g === "et") exCfg.nTest = +v;
+    if (g === "eh") exCfg.nHuecos = +v;
+    if (g === "ep") setPenaliza(v === "si");
+    vistaExamen();
+  });
+  $("#go").onclick = () => {
+    // reparte las preguntas entre clases para que no salga todo de una
+    const pick = (lista, n) => {
+      const por = {}; shuffle(lista).forEach(q => (por[q.b] = por[q.b] || []).push(q));
+      const out = []; const ks = shuffle(Object.keys(por));
+      while (out.length < n && ks.some(k => por[k].length)) ks.forEach(k => { if (out.length < n && por[k].length) out.push(por[k].pop()); });
+      return shuffle(out);
+    };
+    const test = pick(pool.filter(q=>q.t!=="hueco"), exCfg.nTest);
+    const hue = pick(pool.filter(q=>q.t==="hueco"), exCfg.nHuecos);
+    sesion = {modo:"examen", lista: [...test, ...hue].map(prep), nTest: test.length, entregado:false};
+    pintarExamen();
+  };
+}
+function pintarExamen(){
+  const s = sesion;
+  const bloqueHtml = (p, i) => {
+    const B = BLOQUES[p.q.b];
+    return `<div class="rev" data-i="${i}"><div class="small"><b>${i+1}.</b> <span class="tag b" style="background:${B.c}">${B.n}</span><span class="tag">${NIVELES[p.q.l]}</span>${p.q.t==="vf"?'<span class="tag">V/F</span>':""}</div>
+      ${cuerpo(p)}<div class="fbx"></div></div>`;
+  };
+  $("#app").innerHTML = `<div class="card"><h2>Parte 1 · Test</h2>${s.lista.slice(0,s.nTest).map((p,i)=>bloqueHtml(p,i)).join("")}</div>
+    <div class="card"><h2>Parte 2 · Rellenar huecos</h2>${s.lista.slice(s.nTest).map((p,i)=>bloqueHtml(p,i+s.nTest)).join("")}</div>
+    <div class="card" id="res"><div class="actions"><button class="btn sec" id="salir" type="button">Abandonar</button>
+    <button class="btn" id="entregar" type="button">Entregar y corregir</button></div></div>`;
+  document.querySelectorAll(".rev").forEach(el => {
+    const p = s.lista[+el.dataset.i];
+    el.querySelectorAll(".opt").forEach(b => b.onclick = () => { if (s.entregado) return; p.sel = +b.dataset.oi;
+      el.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); });
+  });
+  document.onkeydown = null;
+  $("#salir").onclick = () => { sesion = null; vistaExamen(); };
+  $("#entregar").onclick = () => {
+    const sinResp = s.lista.filter((p,i) => p.q.t !== "hueco" && p.sel === undefined).length;
+    if (sinResp && !confirm(`Tienes ${sinResp} preguntas de test sin responder. ¿Entregar igualmente?`)) return;
+    s.entregado = true;
+    let ptsTest = 0, okH = 0, okT = 0;
+    document.querySelectorAll(".rev").forEach(el => {
+      const p = s.lista[+el.dataset.i];
+      const ok = corregir(p, el); registrar(p.q, ok); marcar(p, el);
+      if (p.q.t === "hueco") { if (ok) okH++; }
+      else { if (ok) { ptsTest++; okT++; } else if (p.sel !== undefined) ptsTest -= resta(p.q); }
+      el.querySelector(".fbx").innerHTML = feedback(p);
+    });
+    const nH = s.lista.length - s.nTest;
+    const total = s.lista.length;
+    const notaSin = (okT + okH) / total * 10;
+    const notaCon = Math.max(0, (ptsTest + okH) / total * 10);
+    const nota = penaliza ? notaCon : notaSin;
+    const fmt = x => x.toFixed(2).replace(".",",");
+    $("#res").innerHTML = `<h2>Nota del simulacro</h2><div class="score">${nota.toFixed(2).replace(".",",")} <span class="muted" style="font-size:1rem;font-weight:400">/ 10</span></div>
+      <p class="muted">Test: ${okT} de ${s.nTest} correctas · Huecos: ${okH} de ${nH} correctas · ${penaliza?"Con":"Sin"} penalización por errores.</p>
+      <p class="small muted">${penaliza?`Sin penalización habrías sacado un ${fmt(notaSin)}.`:`Si los errores restaran, sacarías un ${fmt(notaCon)}.`} Las preguntas en blanco y los huecos no restan.</p>
+      <p class="small muted">Las correcciones y explicaciones están debajo de cada pregunta. Las falladas se han guardado en «Solo mis fallos».</p>
+      <div class="actions"><button class="btn" id="otra" type="button">Hacer otro simulacro</button></div>`;
+    $("#otra").onclick = () => { sesion = null; vistaExamen(); window.scrollTo(0,0); };
+    $("#res").scrollIntoView({behavior:"smooth"});
+  };
+}
+
+/* ================== REPASO RÁPIDO ================== */
+const CLAVES = {
+  intro: [
+    "Hilo conductor: instalación → Git → Python → Docker → SQL → Data Science → APIs → Vibe Coding. Cada pieza se apoya en la anterior.",
+    "Regla de oro del setup: si `git --version`, `python --version` o `docker --version` responden con una versión, está instalado y en el PATH. `command not found` = no instalado o fuera del PATH.",
+    "Seis principios del dato: calidad (coherente y apto), seguridad (acceso concedido y auditado), trazabilidad (origen → destino), uso (quién produce y quién consume), arquitectura (alinear y validar, fuente oficial) y gobierno (catalogar antes de usar).",
+    "Ciclo de vida: guardar en bruto (raw) → agregar → borrar agregados viejos → dashboards → aprovechar los datos → impresionar al cliente. Raw y agregados tienen propósitos distintos. «Pay as you grow».",
+    "SO: el kernel es lo único que habla con el hardware. CPU = pocos núcleos potentes (catedrático); GPU = miles de núcleos en paralelo (mil estudiantes); TPU = chip de Google para tensores.",
+    "Compilados (C, Go, Rust) frente a interpretados (Python, JavaScript). HTML es de marcado: no es de programación.",
+    "Puertos: 0–1023 bien conocidos (HTTP 80, HTTPS 443, SSH 22, FTP 21; exigen administrador), 1024–49151 registrados (PostgreSQL 5432, 8000/8080), 49152–65535 dinámicos. La IP identifica la máquina; el puerto, el programa.",
+    "Caché: hit (está, rápido) / miss (no está, a la fuente lenta). Logs: texto cronológico; `/var/log` en Linux y `docker logs` en Docker.",
+    "Claves: la pública se comparte (cifrar para ti), la privada nunca (descifrar, demostrar que eres tú). `ssh-keygen -t ed25519`; a GitHub se sube `id_ed25519.pub`.",
+    "Formatos: CSV (texto, una línea = una fila), Excel (binario con pestañas y fórmulas), TXT, JSON (clave-valor anidable). Big Data: volumen, velocidad, variedad, veracidad y valor."
+  ],
+  git: [
+    "VCS: responde a las cinco W (who, what, where, when, why = mensaje). Generaciones: local (SCCS, RCS), centralizado (CVS, SVN), distribuido (Git, Mercurial). Git: Linus Torvalds, 2005.",
+    "Centralizado: 2 pasos (commit al servidor + update). Distribuido: 4 (commit, push, pull, actualizar la copia). Git permite commits sin conexión.",
+    "Commit = foto + metadatos, hash SHA-1 de 40 caracteres. `HEAD`, `HEAD~3`, `ORIG_HEAD` (antes de un merge/reset). Rama = etiqueta móvil; tag = nombre fijo (`v1.0`).",
+    "Zonas: working directory → `git add` → stage → `git commit` → repo local → `git push` → remoto. `git pull` = fetch + merge; `git fetch` solo trae.",
+    "Ramas: `git switch -c rama` (= `checkout -b`), `git merge rama` (fast-forward o commit de merge con dos padres), `git branch -d`, `git tag v1.0`.",
+    "Conflicto = mismas líneas en dos ramas: editar entre `<<<<<<< HEAD`, `=======` y `>>>>>>> rama`, borrar marcadores, `git add` y `git commit`. `git merge --abort` para abandonar.",
+    "Deshacer: `restore` (descarta), `restore --staged` (saca del stage), `commit --amend`, `reset --soft HEAD~1` (cambios al stage), `reset --hard HEAD~1` (todo fuera), `revert` (si ya hiciste push).",
+    "GitHub: SSH o token (no contraseña), `git remote add origin`, `git push -u origin main`, PR (Comment / Approve / Request changes), proteger main con ruleset y aprobaciones.",
+    "Fork = copia en tu cuenta de GitHub (origin) para proponer cambios al original (upstream). Clone = copia en tu ordenador.",
+    "`.gitignore` (con `!` para excepciones) solo afecta a lo no seguido: `git rm --cached .env` y cambiar la contraseña. `.gitkeep` para carpetas vacías. `Fixes #12` cierra la issue."
+  ],
+  linux: [
+    "Linux: código abierto basado en Unix, Linus Torvalds, 1991. Casi todo el máster (Docker, Git, servidores de IA, cloud) se maneja desde una terminal Linux.",
+    "Rutas absolutas empiezan por `/`; relativas dependen de dónde estés. `.` actual, `..` padre, `~` tu HOME, `/` raíz (no confundir con `/root`).",
+    "Básicos: `pwd`, `ls`, `cd`, `touch`, `mkdir -p`, `nano`, `cat`, `echo`, `cp -r`, `mv`, `rm -r`, `rmdir`. `>` sobrescribe, `>>` añade, `&&` encadena si va bien.",
+    "Directorios: `/home`, `/root`, `/etc` (configuración), `/var/log`, `/bin`, `/usr`, `/tmp`, `/dev`, `/sys`, `/media`.",
+    "Comodines: `*` cero o más, `?` exactamente uno, `[abc]` uno de esos, `[!abc]` ninguno de esos. `ls -a` ocultos, `-R` recursivo, `-d` la carpeta en sí, `-l` largo, `-t` por fecha, `-r` invertido.",
+    "Permisos `-rwxr-x---`: tipo + dueño (u) + grupo (g) + otros (o). En carpetas: r listar, w crear/borrar dentro, x entrar.",
+    "`chmod u+x`, `g-w`, `o=r`, `a+rw`; octal r=4 w=2 x=1 (755 scripts y carpetas, 644 archivos, 700 privado). `chown usuario:grupo`, `-R` recursivo.",
+    "Usuarios: `useradd -m pepe`, `passwd`, `su - pepe`, `usermod -aG sudo pepe` (sin `-a` le quitas los demás grupos).",
+    "Buscar: `find ruta -maxdepth N -type f|d -name '*.py'` (con `2>/dev/null` ocultas errores); `grep -r -i -n \"texto\" ruta`.",
+    "`apt update` SIEMPRE primero, `apt install -y paquete`. Variables: `export VAR=valor` (solo esa terminal), permanente en `~/.bashrc` + `source`. Scripts: `#!/bin/bash`, `chmod +x`, `./script.sh`, `$1` primer argumento."
+  ],
+  python: [
+    "Tipos: int, float (con punto), str, bool (`True`/`False`). `type()`. Nombres en snake_case, sin empezar por número ni espacios ni palabras reservadas. Constantes en MAYÚSCULAS.",
+    "f-strings: `f\"Hola {nombre}\"`. Con `+` hay que convertir con `str()`. Strings: `upper()`, `lower()`, `strip()`, `replace()`, `split()`, `[0]`, `[-1]`, `len()` (cuenta espacios). Sin `()` no se ejecuta el método.",
+    "Lista `[]` ordenada y modificable (`append`, `insert`, `remove` por valor, `pop` por posición); tupla `()` ordenada e inmutable; set `{}` sin duplicados (vacío con `set()`); dict `{clave: valor}` (`get`, `keys`, `values`, `items`, `del`).",
+    "Operadores: `/` 3.5, `//` división entera, `%` resto, `**` potencia; `==` compara y `=` asigna; `and`, `or`, `not`, `in`; `+=`, `-=`, `*=`, `%=`.",
+    "if / elif / else: solo se ejecuta el primero que se cumple; `:` y sangría de 4 espacios obligatorios. Un texto vacío cuenta como False.",
+    "`for x in lista`, `range(7, 12)` → 7..11; `while` cambia algo dentro o no acaba. `continue` salta la vuelta; `break` sale del bucle.",
+    "`def f(a, b=valor):` + docstring + `return` (devuelve y termina; print solo muestra). `lambda x, y: x + y` (una expresión), típico en `sorted(..., key=lambda p: p[\"precio\"])`.",
+    "Traceback: se lee de abajo arriba (tipo de error y dato). Debugger: breakpoint + F5, F10 Step Over, F11 Step Into.",
+    "`input()` siempre str. `int(\"3.14\")` ValueError, `int(3.9)` = 3 (trunca), `round(2.5)` = 2 y `round(3.5)` = 4 (al par). try / except Error / finally (siempre).",
+    "Módulos: `import x`, `from x import f`, `import pandas as pd`. pip: `install`, `list`, `freeze > requirements.txt`, `install -r`. pytest: `test_*.py`, funciones `test_*`, `assert`, `pytest.raises`."
+  ],
+  docker: [
+    "VM: SO completo con kernel propio (GB, minutos). Contenedor: comparte el kernel del host (MB, segundos). En Windows/Mac, Docker Desktop crea una VM Linux (WSL 2).",
+    "Dockerfile (receta) → `docker build -t nombre .` → imagen (plato congelado, solo lectura) → `docker run` → contenedor (plato servido). Cada contenedor tiene su propio estado.",
+    "Dockerfile: `FROM` (primero) → `WORKDIR /app` → `COPY requirements.txt ./` → `RUN pip install --no-cache-dir -r requirements.txt` → `COPY . .` → `CMD` (al final). Así se aprovecha la caché de capas.",
+    "`RUN` al construir (los que hagan falta); `CMD` al arrancar (solo cuenta el último). Si cambias el código o requirements, hay que reconstruir.",
+    "ENTRYPOINT = ejecutable fijo; lo que escribes tras la imagen se le AÑADE. Sin ENTRYPOINT, lo que escribes SUSTITUYE todo el CMD.",
+    "Bind mount `-v .:/app` (carpeta tuya, sin reconstruir) frente a volumen `-v nombre:/ruta` (lo gestiona Docker, datos que duran). `--rm` borra al terminar.",
+    "Ciclo: `run` crea · `exit`/`stop` detiene · `start -ai` vuelve al mismo · `exec -it nombre bash` otra terminal · `rm` / `rm -f`. `ps` en marcha; `ps -a` todos.",
+    "Puertos: `-p TU_ORDENADOR:CONTENEDOR` (`-p 8080:80`), `-d` segundo plano, `EXPOSE` solo documenta. Un puerto del host solo lo usa un programa a la vez.",
+    "Errores: `docker ps -a` (Exited (0) bien, Exited (1) error) + `docker logs`. «port is already allocated», «name already in use», «requires 1 argument» (falta el punto), ModuleNotFoundError.",
+    "Compose: `services:`, `image`/`build: .`, `working_dir`, `volumes`, `ports`, `command`, `environment`. `up`, `up -d`, `up --build`, `ps`, `logs`, `stop`, `down` (conserva volúmenes), `down -v` (los borra).",
+    "PostgreSQL + pgAdmin: `POSTGRES_PASSWORD` obligatoria, volumen `postgres_data`, pgAdmin en `5050:80`, host = nombre del servicio (`postgres`). Contraseñas en `.env` (en `.gitignore`); se sube `.env.example`."
+  ],
+  gha: [
+    "CI = integración continua (revisar cada cambio); CD = despliegue/entrega continua. Pipeline: PR → Build → Test → Preview → Production; si una etapa falla, se para.",
+    "Event dispara el workflow (YAML en `.github/workflows/`) → jobs (en paralelo por defecto) → cada uno en un runner (`runs-on`) → steps (`run` o `uses`) → actions reutilizables.",
+    "Steps del mismo job comparten archivos; jobs distintos no (cada uno es otra máquina). IDs de job: empiezan por letra o `_`; letras, números, `-` y `_`.",
+    "`actions/checkout@v4` descarga el repo (el runner empieza vacío). `name` va en el mismo step que su `run`/`uses`. Varias líneas: `run: |`.",
+    "Eventos: `push`, `pull_request`, `workflow_dispatch` (manual, con inputs), `schedule` (cron UTC: minuto hora día mes día-semana), `workflow_call`. Filtros `branches` y `paths`.",
+    "`needs` crea secuencia (si falla, los dependientes no corren). `if:` en jobs y steps; `success()`, `failure()`, `always()`; `github.ref == 'refs/heads/main'`.",
+    "Inputs: `description` (obligatoria), `required`, `default`, `type` (string, boolean, choice, number, environment). Se leen con `${{ inputs.x }}`.",
+    "Contextos `${{ }}`: github (actor, repository, ref, event_name, sha), inputs, env, secrets, steps, needs, matrix, runner.",
+    "`env` a nivel de workflow, job o step (gana el más concreto). Secrets en Settings → Secrets and variables → Actions; salen como `***`.",
+    "Matrix: un job por combinación en paralelo (2 × 3 = 6), versiones entre comillas, `fail-fast: false`.",
+    "Outputs (texto): `echo \"k=v\" >> \"$GITHUB_OUTPUT\"`, `steps.<id>.outputs.k`, `needs.<job>.outputs.k`. Artifacts (archivos): `upload-artifact` / `download-artifact`.",
+    "Custom actions (`action.yml`): composite (`shell` obligatorio), Docker y JavaScript (`node20`). Contenedores de servicio con `services:` (p. ej. PostgreSQL)."
+  ],
+  sql: [
+    "Base de datos relacional: tablas, campos (columnas) y registros (filas). Frente a Excel: escalable, cambios simultáneos, reglas estrictas y relaciones nativas. ACID: atomicidad, consistencia, aislamiento, durabilidad.",
+    "Servidor → base de datos → esquema (`public`) → tabla. PostgreSQL pasa a minúsculas los nombres sin comillas: usa snake_case.",
+    "Tipos: VARCHAR(X), TEXT, INTEGER/BIGINT, NUMERIC(X,Y) (exacto: dinero), FLOAT, BOOLEAN, DATE, TIMESTAMP/TIMESTAMPTZ, TEXT[], JSON/JSONB. NUMERIC(3,2) llega a 9.99.",
+    "DDL: CREATE (IDENTITY, PRIMARY KEY, NOT NULL, DEFAULT, UNIQUE, IF NOT EXISTS), ALTER (ADD/ALTER TYPE/RENAME/DROP COLUMN), DROP, TRUNCATE. La última columna no lleva coma.",
+    "DML: INSERT INTO … VALUES, SELECT, UPDATE … SET … WHERE, DELETE FROM … WHERE (¡siempre con WHERE!). Fechas en `'AAAA-MM-DD'`.",
+    "Filtros: LIKE (`%`), ILIKE, BETWEEN (incluye), IN, IS NULL, DISTINCT, LIMIT. Transformaciones: UPPER, LOWER, `||`, COALESCE. ORDER BY ASC/DESC con varios criterios.",
+    "Orden: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT. WHERE filtra filas antes de agrupar; HAVING filtra grupos. Columnas del SELECT sin agregar → al GROUP BY.",
+    "COUNT(*) cuenta filas; COUNT(col) ignora NULL. AVG, MAX, MIN, SUM, ROUND.",
+    "PK identifica la fila; FK guarda la PK de otra tabla (`REFERENCES`). 1:N → FK en el «muchos»; 1:1 → FK con UNIQUE; N:M → tabla intermedia. dbdiagram: `>` muchos a uno, `-` uno a uno.",
+    "JOIN: INNER (solo coincidencias), LEFT (todo el FROM), RIGHT (todo el JOIN), FULL OUTER (todo). Sin pareja: `LEFT JOIN … WHERE b.id IS NULL`. Contar con `COUNT(b.id)`.",
+    "Subconsultas: `=` si devuelven un valor, `IN`/`NOT IN` si devuelven una lista. NOT IN con un NULL en la lista → 0 filas.",
+    "psycopg: `psycopg.connect(url)`, `cursor()`, `execute(sql, (params,))` con `%s` (nunca f-strings: inyección SQL), `fetchall()` (lista de tuplas), `commit()` tras INSERT/UPDATE/DELETE."
+  ],
+  ds: [
+    "Data science = responder preguntas con datos para decidir. Programación + estadística + negocio. Ciclo: pregunta → datos → limpieza → exploración → modelo → comunicación (el grueso del tiempo, en 2–4).",
+    "Análisis: descriptivo (¿qué pasó?), diagnóstico (¿por qué?), predictivo (¿qué pasará?), prescriptivo (¿qué hacer?). Roles: data analyst, data scientist, data engineer, ML engineer.",
+    "NumPy: bloque contiguo del mismo tipo, operaciones en C. Atributos `shape`, `ndim`, `dtype`, `size`. Mezclar tipos → el más general. `zeros`, `ones`, `full`, `arange` (fin no incluido), `linspace` (extremos incluidos), `reshape(-1, n)`.",
+    "Aleatorios con `rng = np.random.default_rng(semilla)`: `poisson`, `integers` (fin excluido), `random`, `uniform`. `astype(int)` trunca; redondear antes con `np.round`.",
+    "Indexar `a[filas, columnas]`, slices con fin excluido, `[::-1]`. Un slice es una VISTA: `.copy()` para modificar. Máscaras con `&`, `|`, `~` y paréntesis.",
+    "axis: el eje que indicas desaparece (axis=0 → un valor por columna). `cumsum`, `clip`, `where` (3 args = if/else; 1 arg = posiciones), `argwhere`, `diff`, `sort`, `argsort`, `nanmean`. `np.nan == np.nan` es False.",
+    "Broadcasting: dimensiones de derecha a izquierda, iguales o una vale 1. (3,4) con (3,) falla → `keepdims=True` (3,1). NumPy std ddof=0; pandas ddof=1.",
+    "pandas: Series (array con índice) y DataFrame. `read_csv` (sep, decimal, usecols, parse_dates, encoding). Ritual: `head`, `info`, `describe`, `isna().sum()`, `duplicated().sum()`.",
+    "Seleccionar: `df[\"col\"]` Series, `df[[...]]` DataFrame, `loc` etiqueta, `iloc` posición. Filtrar con máscaras, `isin`, `str.contains`, `between`, `query`, `sort_values`.",
+    "Limpieza sobre una copia y contando filas: `drop_duplicates`, imposibles con `between`, `to_datetime` + `.dt` (dayofweek 0 = lunes), `strip` + `replace` con diccionario (no `title`). Nulos: `groupby().ffill()`/`bfill` (bicis), `interpolate` (temperatura); `fillna(0)` y `ffill` sin groupby son errores.",
+    "`merge` (inner, left, right, outer, `validate=\"many_to_one\"`), `groupby().agg(...)`, `unstack`, `resample(\"D\")`, `rolling(7)`, `transform` (uno por fila).",
+    "Gráficos: línea (tiempo), barras (categorías), histograma/boxplot (distribución), dispersión (relación). Título que concluye, ejes con unidades, color con intención, nada de 3D ni tartas. Seaborn con `hue`; correlación no es causalidad.",
+    "ML supervisado: X (entradas), y (objetivo), `train_test_split(test_size=0.3, random_state=42)`, modelo base = media de y_train, `fit`, `predict`, MAE, `coef_`. Nunca evaluar con train. No supervisado: KMeans."
+  ]
+};
+
+function vistaRepaso(){
+  $("#app").innerHTML = Object.entries(CLAVES).map(([b, items]) => `<div class="card"><h2><span class="tag b" style="background:${BLOQUES[b].c}">${BLOQUES[b].n}</span></h2>
+    <p class="small muted" style="margin-top:-4px"><a href="${pdf(b, "temario")}" target="_blank" rel="noopener">Temario completo</a> · <a href="${pdf(b, "ejercicios")}" target="_blank" rel="noopener">Ejercicios resueltos</a></p>
+    <ul class="keys">${items.map(x=>`<li>${inline(x)}</li>`).join("")}</ul></div>`).join("") +
+    `<div class="note">Resumen de los temarios de las carpetas ParaPracticar. Para el detalle y los ejercicios resueltos, abre los PDF de cada clase.</div>`;
+}
+
+/* ================== PROGRESO ================== */
+function vistaProgreso(){
+  const filas = Object.entries(BLOQUES).map(([b, B]) => {
+    const celdas = [1,2,3].map(l => {
+      const qs = Q.filter(q => q.b === b && q.l === l);
+      let ok = 0, ko = 0, vistas = 0;
+      qs.forEach(q => { const r = ST.res[q.id]; if (r) { ok += r.ok; ko += r.ko; vistas++; } });
+      const pct = ok+ko ? Math.round(ok/(ok+ko)*100) : null;
+      const col = pct===null ? "var(--line)" : pct>=80 ? "var(--ok)" : pct>=50 ? "#d89a00" : "var(--bad)";
+      return `<td><div class="small">${pct===null?"—":pct+" %"} <span class="muted">· ${vistas}/${qs.length} vistas</span></div><div class="bar"><i style="width:${pct||0}%;background:${col}"></i></div></td>`;
+    }).join("");
+    return `<tr><td><b>${B.n}</b><div class="muted small">${Q.filter(q=>q.b===b).length} preguntas</div></td>${celdas}</tr>`;
+  }).join("");
+  const nF = Object.keys(ST.fallos).length;
+  $("#app").innerHTML = `<div class="card"><h2>Aciertos por clase y dificultad</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Clase</th><th>Baja</th><th>Media</th><th>Alta</th></tr></thead><tbody>${filas}</tbody></table></div>
+    <p class="small muted">Verde: 80 % o más · Amarillo: 50–79 % · Rojo: menos del 50 %. El progreso se guarda solo en este navegador.</p></div>
+    <div class="card"><h2>Mis fallos</h2><p>Tienes <b>${nF}</b> preguntas pendientes. Una pregunta sale de la lista cuando la aciertas dos veces.</p>
+    <div class="actions"><button class="btn sec" id="reset" type="button">Borrar progreso</button>
+    <button class="btn" id="pf" type="button" ${nF?"":"disabled"}>Practicar mis fallos</button></div></div>`;
+  $("#pf").onclick = () => { cfg.soloFallos = true; cfg.bloques = new Set(Object.keys(BLOQUES)); cfg.niveles = new Set([1,2,3]); cfg.tipo="todos"; cfg.n=999; ir("practica"); };
+  $("#reset").onclick = () => { if (confirm("¿Borrar todo el progreso guardado?")) { ST = {res:{}, fallos:{}}; save(); vistaProgreso(); } };
+}
+
+/* ================== NAVEGACIÓN Y TEMA ================== */
+function ir(v){
+  vista = v; document.onkeydown = null;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (sesion && sesion.modo !== v) sesion = null;
+  ({practica:vistaPractica, examen:vistaExamen, repaso:vistaRepaso, progreso:vistaProgreso})[v]();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => ir(b.dataset.v));
+(function(){
+  let t = null; try { t = localStorage.getItem(KEY+"-tema"); } catch(e){}
+  if (t) document.documentElement.dataset.theme = t;
+  $("#themeBtn").onclick = () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const nt = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nt;
+    try { localStorage.setItem(KEY+"-tema", nt); } catch(e){}
+  };
+})();
+ir("practica");
+</script>
+</body>
+</html>
